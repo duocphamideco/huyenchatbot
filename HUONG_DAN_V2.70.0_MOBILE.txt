@@ -1,0 +1,6 @@
+HUYỀN MOBILE v2.70.0 (đồng bộ IDECO SUITE 1.0.70 / Huyền Sales 2.71.0)
+
+- Bấm 🏪 Đơn LC / 🏪 Đơn PMC (Thuốc): khung chat không còn hiện câu lệnh nội bộ, chỉ hiện
+  "🏪 Đơn LC — Huyền tiến hành kiểm tra giá giúp cho và sau đó Huyền thử lên đơn hàng trên hệ thống ERP nhé !"
+  Yêu cầu gõ thêm (tách ngày, số lượng…) vẫn hiện bên dưới. Máy tính trạm vẫn nhận đủ lệnh.
+- Cài: chép đè toàn bộ tệp lên nơi đang đăng HUYỀN MOBILE (GitHub Pages), mở lại app 2 lần để nhận bản mới.

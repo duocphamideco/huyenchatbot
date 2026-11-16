@@ -185,7 +185,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
 <div class="app" id="app">
   <header class="top" id="topBar">
     <img src="icon-192.png" alt="IDECO">
-    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.69.0</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
+    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.70.0</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
     <button class="erp-head-btn" id="headerErpToggle" type="button" aria-label="Bật kết nối ERP" aria-pressed="false">🔗 ERP <span id="erpHeaderState">TẮT</span></button>
     <button class="ib" id="clearChatTop" type="button" aria-label="Xóa lịch sử trò chuyện" title="Xóa lịch sử trò chuyện">🗑</button>
     <button class="ib" id="menuBtn" aria-label="Tùy chọn">⋯</button>
@@ -273,7 +273,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   </div>
 </div>
 <div class="sheet" id="sheet"><div class="card">
-  <h2>Tùy chọn <span class="settings-build">v2.69.0</span></h2>
+  <h2>Tùy chọn <span class="settings-build">v2.70.0</span></h2>
   <p class="version-tip">Cài đặt AI và Excel dành cho quản trị; công tắc ERP cho nhân viên nằm trực tiếp ngoài màn hình chat.</p>
   <p id="sheetInfo"></p>
   <div class="row" style="margin-top:4px"><button class="ghost" id="lockNow" style="margin:0">🔐 Xóa ghép ERP</button></div>
@@ -2137,6 +2137,19 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   }
   /* 🏪 chip đơn chuỗi */
   var chainArm = null;
+  /* v2.70.0: ẩn câu lệnh nội bộ của nút 🏪 trong khung chat — chỉ hiện lời thân thiện; nội dung gửi sang máy trạm không đổi */
+  (function () {
+    var RE = /(🏪\s*Đơn\s+(?:LC|PMC)(?:\s*\(Thuốc\))?)\s*:\s*kiểm tra giá theo Bảng giá chào trong Cài đặt và lên đơn ERP/g;
+    var SHOW = 'Huyền tiến hành kiểm tra giá giúp cho và sau đó Huyền thử lên đơn hàng trên hệ thống ERP nhé !';
+    function fix(n) {
+      try {
+        if (n.nodeType === 3) { if (n.nodeValue && n.nodeValue.indexOf('Bảng giá chào trong Cài đặt và lên đơn ERP') >= 0 && !(n.parentNode && /^(TEXTAREA|SCRIPT|STYLE)$/.test(n.parentNode.tagName))) { var v = n.nodeValue.replace(RE, '$1 — ' + SHOW); if (v !== n.nodeValue) n.nodeValue = v; } return; }
+        if (n.nodeType !== 1 || /^(TEXTAREA|INPUT|SCRIPT|STYLE)$/.test(n.tagName)) return;
+        var w = document.createTreeWalker(n, 4, null), x, list = []; while ((x = w.nextNode())) list.push(x); list.forEach(fix);
+      } catch (_) {}
+    }
+    try { new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') fix(m.target); else Array.prototype.forEach.call(m.addedNodes || [], fix); }); }).observe(document.body, { childList: true, subtree: true, characterData: true }); fix(document.body); } catch (_) {}
+  })();
   function chainChip(c) {
     if (!erpOn) { toast('🏪 ' + c.btn + ' chạy trên máy tính trạm: BẬT công tắc ERP rồi bấm lại.'); return; }
     if (!erpReady()) { toast('🏪 ' + c.btn + ': chưa ghép máy tính trạm (Huyền Sales trên PC).'); return; }
