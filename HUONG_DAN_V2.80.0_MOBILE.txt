@@ -1,0 +1,20 @@
+HUYỀN MOBILE v2.80.0 — 08/12/2026
+TƯƠNG THÍCH IDECO OPUS 5.6 (IDECO SUITE 1.2.1 / Huyền Sales 2.80.0)
+
+KIỂM TRA BẢN CŨ: file v2.69.0 gửi kèm KHÔNG phải bản mới nhất — trên web đang chạy v2.70.0 (chỉ thêm phần ẩn câu lệnh
+nội bộ của nút 🏪). Cả hai bản đều CHƯA tương thích IDECO OPUS: vẫn gọi GPT 6.1 Terra và DeepSeek V4.1 Flash, trong khi
+máy tính đã chuyển sang GPT 6.2 Sol và chặn các đường AI cũ. Bản 2.80.0 dựng trên v2.70.0 đang chạy.
+
+1) AI: chỉ dùng GPT 6.2 Sol qua Kie (cùng khóa Kie đã lưu). Bỏ Terra và DeepSeek. Giao diện chỉ hiện tên HUYỀN.
+2) KẾT NỐI ERP NHANH HƠN
+   - Ghép trạm: lấy ngay bản ghi trạm (kể cả khi nhịp báo của PC đã cũ) để kiểm mật khẩu tức thì — bản cũ đợi tới
+     6 giây × 2 lần rồi báo "không thấy máy trạm" dù PC vẫn mở.
+   - Mở app đã ghi nhớ: chờ nhịp báo tối đa 1,5 giây (trước 4 giây), sau đó hỏi thẳng máy tính (ping).
+   - PC còn bản Huyền Sales cũ → điện thoại nhắc cập nhật IDECO SUITE.
+3) CHIP MỚI: 💳 Công nợ · ⏰ Quá hạn; Lệnh mẫu 💳 Công nợ đến hiện nay, 🔍 Chi tiết thanh toán nợ
+   (máy tính trạm 2.80 đọc thẳng Báo cáo › Công nợ khách hàng: quá hạn, đến hạn, phiếu thu nợ, xuất Excel).
+
+CẬP NHẬT: chép toàn bộ file trong ZIP lên repository huyenchatbot (thay index.html, sw.js, thêm file hướng dẫn),
+mở lại app (kéo xuống tải lại 1–2 lần), thấy nhãn v2.80.0.
+ĐÃ KIỂM TRA: cú pháp; mở thử trên Chromium cỡ màn hình điện thoại (nhãn v2.80.0, chip mới hiện, không lỗi trang).
+CHƯA thử: gửi lệnh thật tới máy tính trạm.

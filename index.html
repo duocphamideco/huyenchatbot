@@ -185,7 +185,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
 <div class="app" id="app">
   <header class="top" id="topBar">
     <img src="icon-192.png" alt="IDECO">
-    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.70.0</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
+    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.80.0</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
     <button class="erp-head-btn" id="headerErpToggle" type="button" aria-label="Bật kết nối ERP" aria-pressed="false">🔗 ERP <span id="erpHeaderState">TẮT</span></button>
     <button class="ib" id="clearChatTop" type="button" aria-label="Xóa lịch sử trò chuyện" title="Xóa lịch sử trò chuyện">🗑</button>
     <button class="ib" id="menuBtn" aria-label="Tùy chọn">⋯</button>
@@ -251,7 +251,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
       <button class="chip" data-t="Tra giá và chiết khấu sản phẩm ">💰 Tra giá</button>
       <button class="chip" data-t="Kiểm tra tồn kho sản phẩm ">📦 Tồn kho</button>
       <button class="chip" data-t="Các đơn hàng hôm nay của tôi">📋 Đơn hôm nay</button>
-      <button class="chip" data-t="Công nợ của khách hàng ">💳 Công nợ</button>
+      <button class="chip" data-t="Công nợ khách hàng ">💳 Công nợ</button><button class="chip" data-t="Khách hàng nào quá hạn hoặc sắp đến hạn thanh toán trong 7 ngày tới?">⏰ Quá hạn</button>
       <button class="chip" data-t="Doanh số tháng này theo nhân viên">📈 Doanh số</button>
     </div>
     <div id="normStatus" aria-live="polite" class="norm-status"></div>
@@ -273,7 +273,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   </div>
 </div>
 <div class="sheet" id="sheet"><div class="card">
-  <h2>Tùy chọn <span class="settings-build">v2.70.0</span></h2>
+  <h2>Tùy chọn <span class="settings-build">v2.80.0</span></h2>
   <p class="version-tip">Cài đặt AI và Excel dành cho quản trị; công tắc ERP cho nhân viên nằm trực tiếp ngoài màn hình chat.</p>
   <p id="sheetInfo"></p>
   <div class="row" style="margin-top:4px"><button class="ghost" id="lockNow" style="margin:0">🔐 Xóa ghép ERP</button></div>
@@ -597,6 +597,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
      • Chưa chắc trạm còn sống → điện thoại HỎI TRỰC TIẾP (lệnh ping, PC trả lời ngay) trước khi kết luận, thay vì từ chối gửi lệnh.
      • PC online là gửi được lệnh: ERP trên PC chưa kết nối thì PC tự kết nối khi nhận lệnh (người gửi đã có mật khẩu Kết nối ERP). */
   var FRESH_MS = 150000;
+  function pcVerLt(a, b) { var x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (var i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; }
   st.skew = 0; try { st.skew = Number(localStorage.getItem('huyen_mobile_pc_skew_v267')) || 0; } catch (_) {}
   function setSkew(pcAt) { if (!pcAt) return; st.skew = Number(pcAt) - Date.now(); try { localStorage.setItem('huyen_mobile_pc_skew_v267', String(st.skew)); } catch (_) {} }
   function fresh() { var s = st.station; return !!(s && s.online && Math.abs(Date.now() + (st.skew || 0) - (s.at || 0)) < FRESH_MS); }
@@ -642,6 +643,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     if (!fresh()) { dot.className = 'dot off'; t.textContent = pingBusy ? 'Đang gọi máy tính trạm…' : 'Máy tính trạm chưa phản hồi'; return false; }
     if (!s.erp && s.auto) { dot.className = 'dot warn'; t.textContent = 'Trạm online · PC tự kết nối ERP khi có lệnh'; return true; }
     if (!s.erp) { dot.className = 'dot warn'; t.textContent = 'Trạm online · máy tính chưa đăng nhập ERP'; return true; }
+    if (s.ver && pcVerLt(s.ver, '2.80.0') && !st.verWarned) { st.verWarned = true; setTimeout(function () { toast('Máy tính trạm đang chạy Huyền Sales ' + s.ver + ' — nên cập nhật IDECO SUITE (Huyền Sales 2.80) để dùng 💳 Công nợ khách hàng và lên đơn mới nhất.'); }, 400); }
     dot.className = 'dot ok'; t.textContent = 'ERP đã kết nối' + (s.user ? ' · ' + s.user : '') + (s.busy ? ' · đang xử lý' + (s.queue ? ' (' + s.queue + ' chờ)' : '') : ''); return true;
   }
   function listen(path, onData) {
@@ -656,12 +658,12 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     if (st.stES) st.stES.close();
     st.stES = listen('station', function (box) {
       if (!box) { st.station = null; stationText(); return; }
-      dec(st.key, box).then(function (s) { if(!erpOn)return; st.station = s; stationText(); erpUi(); var w = stationWaiters; stationWaiters = []; w.forEach(function (f) { f(s); }); }, function () {});
+      dec(st.key, box).then(function (s) { if(!erpOn && !st.pairing)return; st.station = s; stationText(); erpUi(); var w = stationWaiters; stationWaiters = []; w.forEach(function (f) { f(s); }); }, function () {});
     });
     // Nhận trạng thái ngay bằng một GET; SSE tiếp tục giữ kết nối realtime.
     netFetch(url('station'),{cache:'no-store'},6).then(function(r){return r.ok?r.json():null;}).then(function(box){
-      if(!box||!erpOn||!st.key)return;
-      return dec(st.key,box).then(function(s){if(!erpOn)return;st.station=s;stationText();erpUi();var w=stationWaiters;stationWaiters=[];w.forEach(function(f){f(s);});});
+      if(!box||(!erpOn&&!st.pairing)||!st.key)return;
+      return dec(st.key,box).then(function(s){if(!erpOn && !st.pairing)return;st.station=s;stationText();erpUi();var w=stationWaiters;stationWaiters=[];w.forEach(function(f){f(s);});});
     }).catch(function(){});
     clearInterval(watchStation.t); watchStation.t = setInterval(function () {
       stationText();
@@ -719,15 +721,16 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   var AI_STORE = 'huyen_mobile_ai_v247';
   // ROUTING 2 MODELS — cả hai dùng API Kie.ai, không chuyển sang b.ai.
   // AI_MODEL/AI_ENDPOINT giữ cho dữ liệu Firebase mã hóa tương thích bản cũ.
-  // LƯU Ý: lệnh ERP được gửi đến extension PC để xử lý; model trên PC phải cấu hình Terra.
+  // LƯU Ý: lệnh ERP được gửi đến extension PC để xử lý; PC (Huyền Sales 2.80) dùng GPT 6.2 Sol.
   var AI_ROUTES = Object.freeze({
-    erp: Object.freeze({name:'GPT-6.1 Terra', model:'gpt-6-1-terra', endpoint:'https://api.kie.ai/codex/v1/responses', effort:'medium'}),
-    offline: Object.freeze({name:'DeepSeek V4.1 Flash', model:'deepseek-v4-1-flash', endpoint:'https://api.kie.ai/openai/v1/responses', effort:'none'}),
-    // v2.64: ERP tắt nhưng có ẢNH hoặc CHUYÊN GIA → GPT-6.1 Terra suy luận thấp (đọc ảnh, phân tích chính xác, vẫn nhanh).
-    smart: Object.freeze({name:'GPT-6.1 Terra', model:'gpt-6-1-terra', endpoint:'https://api.kie.ai/codex/v1/responses', effort:'low'})
+    // v2.80.0: ĐỒNG BỘ IDECO OPUS 5.6 (Huyền Sales 2.80 / IDECO SUITE 1.2) — chỉ dùng GPT 6.2 Sol qua Kie (/codex/v1/responses),
+    // bỏ DeepSeek / GPT 6.1 Terra (PC đã chặn các đường AI cũ). Sol không hỗ trợ mức "none" → chat nhanh dùng "low".
+    erp: Object.freeze({name:'HUYỀN OPUS 5.6', model:'gpt-6-2-sol', endpoint:'https://api.kie.ai/codex/v1/responses', effort:'medium'}),
+    offline: Object.freeze({name:'HUYỀN OPUS 5.6', model:'gpt-6-2-sol', endpoint:'https://api.kie.ai/codex/v1/responses', effort:'low'}),
+    smart: Object.freeze({name:'HUYỀN OPUS 5.6', model:'gpt-6-2-sol', endpoint:'https://api.kie.ai/codex/v1/responses', effort:'low'})
   });
   function pickAiRoute(images, expert) { return erpOn ? AI_ROUTES.erp : ((images && images.length) || expert ? AI_ROUTES.smart : AI_ROUTES.offline); }
-  /* Ảnh data URL → URL HTTPS trên kho KIE (Terra đọc ảnh ổn định hơn). Lỗi thì giữ data URL. */
+  /* Ảnh data URL → URL HTTPS trên kho KIE (Sol đọc ảnh ổn định hơn). Lỗi thì giữ data URL. */
   function kieImageUrls(key, images) {
     return Promise.all((images || []).map(function (u, i) {
       if (!/^data:image\//i.test(u)) return Promise.resolve(u);
@@ -1460,7 +1463,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     // Cấu hình Firebase lưu từ phiên cũ KHÔNG được ghi đè lựa chọn model theo công tắc.
     if(editorSystem) system=editorSystem;
     var body = {model: route.model, stream: !!onProgress, reasoning: {effort:route.effort}, instructions: system, input: input};
-    var ready = (route.model === 'gpt-6-1-terra' && cleanImages.length) ? kieImageUrls(key, cleanImages).then(function (urls) {
+    var ready = (/^gpt-6-/.test(route.model) && cleanImages.length) ? kieImageUrls(key, cleanImages).then(function (urls) {
       var k = 0; content.forEach(function (p) { if (p.type === 'input_image') p.image_url = urls[k++] || p.image_url; });
     }) : Promise.resolve();
     return ready.then(function () { restartTimer(); return fetch(route.endpoint, {
@@ -1724,19 +1727,29 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     });
   }
   function connect(code) {
-    return chan(code).then(function (c) { st.sid = c.sid; st.key = c.key; watchStation(); });
+    return chan(code).then(function (c) { if (st.sid !== c.sid) st.station = null; st.sid = c.sid; st.key = c.key; watchStation(); });
+  }
+  /* v2.80.0 — KẾT NỐI NHANH: lấy BẢN GHI trạm (kể cả nhịp báo cũ) để có pwSalt → kiểm mật khẩu ngay bằng lệnh auth
+     (PC đang mở trả lời tức thì qua SSE). Bản cũ chờ nhịp báo “còn mới” tới 6 giây × 2 lần rồi mới báo không thấy trạm. */
+  function stationRecord(ms) {
+    if (st.station && st.station.pwSalt) return Promise.resolve(st.station);
+    return new Promise(function (resolve) {
+      var fin = false, t = setTimeout(function () { done(st.station); }, ms || 3500);
+      function done(s) { if (fin) return; fin = true; clearTimeout(t); stationWaiters = stationWaiters.filter(function (f) { return f !== done; }); var r = s && s.pwSalt ? s : (st.station && st.station.pwSalt ? st.station : null); resolve(r); }
+      stationWaiters.push(done);
+    });
   }
   function doLogin() {
     var code = norm($('pCode').value) || 'IDECO', name = $('pName').value.trim(), pw = $('pPw').value, rem = $('pRem').checked;
     if (!name) { msg('Nhập tên để ghi vào nhật ký lệnh.'); $('pName').focus(); return; }
     if (!pw) { msg('Nhập mật khẩu Kết nối ERP.'); $('pPw').focus(); return; }
-    var btn = $('pairBtn'); btn.disabled = true; msg('⏳ Đang tìm máy tính trạm mã ' + code + '…');
+    var btn = $('pairBtn'); btn.disabled = true; st.pairing = true; msg('⏳ Đang tìm máy tính trạm mã ' + code + '…');
     st.cfg = { code: code, name: name.slice(0, 40), db: (st.pairDb && /^https:\/\/[a-z0-9-]+\.firebaseio\.com\//.test(st.pairDb)) ? st.pairDb : ((st.cfg && st.cfg.db) || DB_DEFAULT) };
-    connect(code).then(function () { return waitStation(6000); }).then(function (s) {
+    connect(code).then(function () { return stationRecord(3500); }).then(function (s) {
       if (s || code === 'IDECO') return s;
       // v2.65: mã cũ không có trạm → tự thử mã nội bộ IDECO, không bắt gõ lại
       msg('⏳ Không thấy trạm mã ' + code + ' — tự thử mã IDECO…'); code = 'IDECO'; st.cfg.code = 'IDECO'; $('pCode').value = 'IDECO';
-      return connect('IDECO').then(function () { return waitStation(6000); });
+      return connect('IDECO').then(function () { return stationRecord(3500); });
     }).then(function (s) {
       if (!s) return fetch(url('station')).then(function (r) { if (r.status === 401 || r.status === 403) st.denied = true; }, function () { st.netFail = true; }).then(function () { return s; });
       return s;
@@ -1750,7 +1763,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
       return verify(h).then(function () { st.cfg.h = h; });
     }).then(function () {
       saveErpChoice(true); erpUi(); try { localStorage.removeItem('huyen_mobile_offline_mode'); } catch (_) {} saveCfg(rem); $('pPw').value = ''; enterChat(); toast('Đã kết nối ERP ✓');
-    }).catch(function (e) { st.dkey = null; msg('⚠ ' + e.message); }).then(function () { btn.disabled = false; });
+    }).catch(function (e) { st.dkey = null; msg('⚠ ' + e.message); }).then(function () { st.pairing = false; btn.disabled = false; });
   }
   function enterChat() {
     if(!appUnlocked){showAppLogin();return;}
@@ -1788,7 +1801,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     var t0 = Date.now(), code = st.cfg.code;
     connect(code).then(function () { return dataKey(code, st.cfg.h); }).then(function (dk) {
       if (!erpOn) return; st.dkey = dk; erpUi(); enterChat();
-      return waitStation(4000).then(function (s) { return fresh() ? st.station : pingStation(9000); }).then(function (s) {
+      return waitStation(1500).then(function (s) { return fresh() ? st.station : pingStation(9000); }).then(function (s) {
         if (!erpOn) return;
         if (!s) { toast('Đã nhớ máy trạm ' + code + ' nhưng máy tính chưa phản hồi. Trên máy tính: mở ERP → IDECO SUITE → Huyền Sales → 🔗 Kết nối ERP. Điện thoại tự nối lại, không cần nhập lại.'); return; } // trạm offline: vẫn cho soạn
         toast(s.erp ? '✓ ERP sẵn sàng sau ' + ((Date.now() - t0) / 1000).toFixed(1) + ' giây' : (s.auto ? '✓ Đã nối máy tính trạm · PC tự kết nối ERP khi nhận lệnh.' : 'Đã nối máy tính trạm nhưng máy tính chưa đăng nhập ERP.'));
@@ -2099,7 +2112,8 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     { label: '📅 Đơn công nợ', text: 'Lên giúp đơn hàng cho khách hàng [tên khách hàng]: [sản phẩm – số lượng], chiết khấu theo chính sách, công nợ [30] ngày, bấm lưu đơn hàng.' },
     { label: '📊 Excel đơn thuốc trong kỳ', text: 'Chạy xuất file Excel các đơn hàng thuốc trong kỳ từ {dau_thang} đến {hom_nay}.' },
     { label: '📄 PDF đơn hàng chi tiết', text: 'Chạy xuất các đơn hàng chi tiết PDF trong kỳ từ {dau_thang} đến {hom_nay}.' },
-    { label: '💳 Công nợ đến hiện nay', text: 'Vào menu ERP Công nợ, xuất thông tin công nợ khách hàng đến hiện nay ({hom_nay}) ra file Excel.' },
+    { label: '💳 Công nợ đến hiện nay', text: 'Công nợ khách hàng từ {dau_thang} đến {hom_nay}, xuất Excel.' },
+    { label: '🔍 Chi tiết thanh toán nợ', text: 'Chi tiết thanh toán nợ của khách hàng [tên khách hàng] từ {dau_thang} đến {hom_nay}, kiểm tra ghi chú phiếu thu.' },
     { label: '🧾 Hóa đơn của khách', text: 'Xuất hóa đơn khách hàng [tên khách hàng] từ {dau_thang} đến {hom_nay}.' },
     { label: '📦 Phiếu xuất kho chi tiết', text: 'Xuất phiếu xuất kho chi tiết từ {dau_thang} đến {hom_nay}.' },
     { label: '📈 Kết quả kinh doanh', text: 'Phân tích kết quả kinh doanh tháng này so với tháng trước, nêu điểm bất thường và đề xuất.' }
@@ -2618,8 +2632,8 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   }
 
   /* v2.64: CHỤP ĐƠN (viết tay / phiếu in / Zalo) → JSON đơn hàng → bảng Chuẩn hóa để chọn đúng mã.
-     ERP bật + trạm PC sẵn sàng: gửi lệnh "parse" cho PC (đọc ảnh bằng Gemini 4 Argon → dự phòng GPT 6.1 Terra, có danh mục ERP + danh sách khách chuẩn).
-     ERP tắt: điện thoại tự đọc bằng GPT 6.1 Terra, gợi ý tên SP/khách từ danh mục đã tải. Không bịa SP/SL. */
+     ERP bật + trạm PC sẵn sàng: gửi lệnh "parse" cho PC (đọc ảnh bằng Gemini 4 Argon → dự phòng GPT 6.2 Sol, có danh mục ERP + danh sách khách chuẩn).
+     ERP tắt: điện thoại tự đọc bằng GPT 6.2 Sol, gợi ý tên SP/khách từ danh mục đã tải. Không bịa SP/SL. */
   function pcParseOrder(text, imgs, onStep) {
     return new Promise(function (resolve, reject) {
       var id = newId(), done = false, es = null, poll = null, timer = null;
