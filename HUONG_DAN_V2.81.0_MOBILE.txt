@@ -1,0 +1,18 @@
+HUYỀN MOBILE v2.81.0 — 09/12/2026
+🎙 HUYỀN LIVE TRÊN ĐIỆN THOẠI (giống HUYỀN LIVE của Huyền Chatbot và Huyền KPI)
+
+1) Nút 🎙 LIVE trên thanh tiêu đề (cạnh 🔗 ERP). Bấm → màn hình gọi có ảnh Huyền → ▶ Bắt đầu → nói chuyện.
+2) Màn hình gọi KHÔNG hiện chữ. Lời anh/chị nói và lời Huyền nói đều được ghi vào khung chat (bấm 💬 Xem chat).
+3) Giọng khóa: nữ miền Nam, dịu dàng, tự nhiên — cùng bộ giọng của Huyền Chatbot.
+4) Huyền làm việc qua đúng đường của ô nhập:
+   - ERP BẬT: yêu cầu chạy trên máy tính trạm (tồn kho, công nợ, doanh số, giá…), Huyền đọc kết quả bằng giọng.
+   - ERP TẮT: Huyền AI trên điện thoại trả lời.
+   - Lệnh LÊN ĐƠN nói bằng giọng KHÔNG tự gửi: Huyền soạn sẵn vào ô nhập, anh/chị xem lại rồi bấm Gửi.
+5) 📎 Đính kèm trong cuộc gọi: ảnh, PDF, Word, Excel (dùng chung danh sách tệp của ô nhập).
+6) Dùng chung 8 khóa HUYỀN LIVE (Cài đặt HUYỀN LIVE trên file tổng / Cài đặt Huyền KPI). Không phải nhập lại.
+
+LẦN ĐẦU: điện thoại hỏi quyền micro → bấm Cho phép. Nếu lỡ từ chối: Cài đặt điện thoại → Chrome/Safari → Micro → Cho phép.
+iPhone: phải bấm ▶ Bắt đầu (Safari chỉ cho phát tiếng sau khi chạm màn hình). Tắt chế độ im lặng để nghe rõ.
+
+CẬP NHẬT: chép toàn bộ file trong ZIP lên repository huyenchatbot (thêm huyen-live-core.js, live-pcm.js, huyen-avatar.webp;
+thay index.html, sw.js), mở lại app (kéo xuống tải lại 1–2 lần), thấy nhãn v2.81.0.

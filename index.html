@@ -185,7 +185,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
 <div class="app" id="app">
   <header class="top" id="topBar">
     <img src="icon-192.png" alt="IDECO">
-    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.80.0</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
+    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.81.0</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
     <button class="erp-head-btn" id="headerErpToggle" type="button" aria-label="Bật kết nối ERP" aria-pressed="false">🔗 ERP <span id="erpHeaderState">TẮT</span></button>
     <button class="ib" id="clearChatTop" type="button" aria-label="Xóa lịch sử trò chuyện" title="Xóa lịch sử trò chuyện">🗑</button>
     <button class="ib" id="menuBtn" aria-label="Tùy chọn">⋯</button>
@@ -273,7 +273,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   </div>
 </div>
 <div class="sheet" id="sheet"><div class="card">
-  <h2>Tùy chọn <span class="settings-build">v2.80.0</span></h2>
+  <h2>Tùy chọn <span class="settings-build">v2.81.0</span></h2>
   <p class="version-tip">Cài đặt AI và Excel dành cho quản trị; công tắc ERP cho nhân viên nằm trực tiếp ngoài màn hình chat.</p>
   <p id="sheetInfo"></p>
   <div class="row" style="margin-top:4px"><button class="ghost" id="lockNow" style="margin:0">🔐 Xóa ghép ERP</button></div>
@@ -429,6 +429,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
 </div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="./catalog_normalizer.js"></script>
+<script src="./huyen-live-core.js"></script>
 <script>
 (function () {
   'use strict';
@@ -3137,6 +3138,70 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   trustedRestore().then(function(ok){if(!ok)showAppLogin('');}).catch(function(){showAppLogin('');});
   if (hp.pair) $('pCode').value=norm(hp.pair);
   if (hp.n && !($('appLoginName').value||'').trim()) $('appLoginName').value=hp.n;
+
+  /* =====================================================================
+   * v2.81.0 — 🎙 HUYỀN LIVE TRÊN ĐIỆN THOẠI (giống HUYỀN LIVE của Huyền Chatbot / Huyền KPI)
+   *  - Màn hình gọi: ảnh Huyền, không hiện chữ; lời nói 2 bên ghi vào khung chat.
+   *  - Giọng khóa: nữ miền Nam, dịu dàng, tự nhiên. Dùng chung 8 khóa HUYỀN LIVE (Firebase).
+   *  - Yêu cầu bằng giọng đi qua ĐÚNG đường gửi của ô nhập: ERP BẬT → máy tính trạm; ERP TẮT → Huyền AI trên điện thoại.
+   *  - Lệnh LÊN ĐƠN nói bằng giọng KHÔNG tự gửi: Huyền soạn sẵn vào ô nhập để người dùng xem lại rồi bấm Gửi.
+   * ===================================================================== */
+  (function mountHuyenLive() {
+    if (!window.HuyenLiveCore) return;
+    var VOICE_WAIT_MS = 12 * 60000;
+    function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    function lastToast() { var e = $('toast'); return e && e.classList.contains('show') ? String(e.textContent || '').replace(/^⚠\s*/, '') : ''; }
+    async function voiceAsk(q) {
+      if (attachmentPending) { for (var i = 0; attachmentPending && i < 60; i++) await sleep(250); }
+      if (erpOn && isOrderIntent(q)) {
+        $('ta').value = q; try { grow(); } catch (e) {}
+        return { text: 'Đã soạn sẵn lệnh lên đơn vào ô nhập: "' + q + '". Lệnh ghi vào ERP không tự gửi từ cuộc gọi — người dùng mở chat, xem lại rồi bấm Gửi.' };
+      }
+      var keep = $('ta').value, base = hist.length, toastBefore = lastToast();
+      $('ta').value = q; try { grow(); } catch (e) {}
+      try { await $('send').onclick.call($('send')); } catch (e) {}
+      var bot = null;
+      for (var j = 0; j < 40 && !bot; j++) { bot = hist.slice(base).filter(function (m) { return m.role === 'bot' && !m.voiceNote; })[0] || null; if (!bot) await sleep(100); }
+      if (!bot) { if ($('ta').value === q) $('ta').value = keep; var why = lastToast(); return { error: (why && why !== toastBefore ? why : '') || 'Chưa gửi được yêu cầu. Kiểm tra kết nối rồi thử lại.' }; }
+      if ($('ta').value === '' && keep && keep !== q) $('ta').value = keep;
+      var t0 = Date.now();
+      while (bot.status !== 'done' && bot.status !== 'error' && Date.now() - t0 < VOICE_WAIT_MS) await sleep(400);
+      if (bot.status === 'error') return { error: String(bot.text || 'Lỗi không rõ') };
+      if (bot.status !== 'done') return { error: 'Yêu cầu vẫn đang xử lý — kết quả sẽ hiện trong khung chat.' };
+      return { text: String(bot.text || '') };
+    }
+    function voiceNote(role, text) {
+      text = String(text || '').trim(); if (!text) return;
+      var m = role === 'user' ? { role: 'me', text: '🎙 ' + text, at: Date.now(), voiceNote: true } : { role: 'bot', id: newId(), status: 'done', text: text, at: Date.now(), voiceNote: true };
+      hist.push(m); saveHist(); upsert(m);
+    }
+    var live = HuyenLiveCore.create({
+      avatar: 'huyen-avatar.webp',
+      launchLabel: '🎙 LIVE',
+      subtitle: 'Trợ lý IDECO · Trò chuyện trực tiếp',
+      workletUrl: function () { return new URL('live-pcm.js', location.href).href; },
+      mountLauncher: function (btn) { btn.style.padding = '6px 9px'; btn.style.fontSize = '11.5px'; var top = $('topBar'), ref = $('clearChatTop'); if (top) top.insertBefore(btn, ref || null); },
+      role: 'VAI TRÒ: trợ lý bán hàng & trợ lý ban giám đốc trên HUYỀN MOBILE của IDECO. Khi ERP bật, yêu cầu chạy trên máy tính trạm (tồn kho, công nợ, doanh số, giá, đơn hàng…); khi ERP tắt, Huyền AI trên điện thoại trả lời (sản phẩm, tư vấn, đọc tài liệu/ảnh). Lệnh lên đơn chỉ được soạn sẵn vào ô nhập, người dùng tự bấm Gửi.',
+      toolDescription: 'Giao việc cho bộ não HUYỀN MOBILE (ERP qua máy tính trạm khi bật, hoặc Huyền AI trên điện thoại). Trả về kết quả để Huyền báo cáo bằng lời.',
+      greeting: 'Chào người dùng thật ngắn gọn, tự nhiên (một câu) và hỏi Huyền giúp gì.',
+      userName: function () { return (st.cfg && st.cfg.name) || ''; },
+      isAdmin: function () { return false; },
+      ask: voiceAsk,
+      note: voiceNote,
+      openChat: function () { var l = $('list'); if (l) l.scrollTop = l.scrollHeight; },
+      pickFiles: function (done) {
+        var inp = $('fDocs'), before = { s: shots.length, d: docs.length };
+        var prev = inp.onchange;
+        inp.onchange = function () {
+          prev.call(this); inp.onchange = prev;
+          (async function () { await sleep(150); for (var i = 0; attachmentPending && i < 120; i++) await sleep(250); done(docs.slice(before.d).map(function (f) { return { name: f.name }; }), shots.slice(before.s)); })();
+        };
+        inp.click();
+      },
+      micDeniedText: 'Cần cho phép micro: vào Cài đặt điện thoại → trình duyệt (hoặc ứng dụng Huyền) → Micro → Cho phép, rồi bấm ▶ Bắt đầu.'
+    });
+    window.HuyenMobileLive = live;
+  })();
 })();
 </script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
