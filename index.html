@@ -186,7 +186,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
 <div class="app" id="app">
   <header class="top" id="topBar">
     <img src="icon-192.png" alt="IDECO">
-    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.82.0</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
+    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.83.0</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
     <button class="erp-head-btn" id="headerErpToggle" type="button" aria-label="Bật kết nối ERP" aria-pressed="false">🔗 ERP <span id="erpHeaderState">TẮT</span></button>
     <button class="ib" id="clearChatTop" type="button" aria-label="Xóa lịch sử trò chuyện" title="Xóa lịch sử trò chuyện">🗑</button>
     <button class="ib" id="menuBtn" aria-label="Tùy chọn">⋯</button>
@@ -274,7 +274,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   </div>
 </div>
 <div class="sheet" id="sheet"><div class="card">
-  <h2>Tùy chọn <span class="settings-build">v2.82.0</span></h2>
+  <h2>Tùy chọn <span class="settings-build">v2.83.0</span></h2>
   <p class="version-tip">Cài đặt AI và Excel dành cho quản trị; công tắc ERP cho nhân viên nằm trực tiếp ngoài màn hình chat.</p>
   <p id="sheetInfo"></p>
   <div class="row" style="margin-top:4px"><button class="ghost" id="lockNow" style="margin:0">🔐 Xóa ghép ERP</button></div>
@@ -3156,15 +3156,18 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     function lastToast() { var e = $('toast'); return e && e.classList.contains('show') ? String(e.textContent || '').replace(/^⚠\s*/, '') : ''; }
     async function voiceAsk(q) {
       if (attachmentPending) { for (var i = 0; attachmentPending && i < 60; i++) await sleep(250); }
-      if (erpOn && isOrderIntent(q)) {
-        $('ta').value = q; try { grow(); } catch (e) {}
-        return { text: 'Đã soạn sẵn lệnh lên đơn vào ô nhập: "' + q + '". Lệnh ghi vào ERP không tự gửi từ cuộc gọi — người dùng mở chat, xem lại rồi bấm Gửi.' };
+      // 2.83.0: lên đơn bằng giọng nói như trợ lý thật — đọc lại tóm tắt, người dùng đồng ý thì Huyền LÊN ĐƠN LUÔN.
+      var CONFIRM = /^\s*X[ÁA]C NH[ẬA]N L[ÊE]N [ĐD][ƠO]N\s*:\s*/i;
+      if (erpOn && isOrderIntent(q) && !CONFIRM.test(q)) {
+        return { text: 'CHƯA lên đơn. Hãy đọc lại thật ngắn cho người dùng: khách hàng, từng sản phẩm + số lượng, chiết khấu (nếu có) rồi hỏi "anh/chị xác nhận để Huyền lên đơn luôn nha?". Khi người dùng đồng ý, gọi lại ask_huyen với request bắt đầu bằng "XÁC NHẬN LÊN ĐƠN: " + đầy đủ nội dung đơn. Nếu người dùng sửa, dùng thông tin mới rồi hỏi lại.' };
       }
+      if (CONFIRM.test(q)) q = q.replace(CONFIRM, '');
       var keep = $('ta').value, base = hist.length, toastBefore = lastToast();
       $('ta').value = q; try { grow(); } catch (e) {}
       try { await $('send').onclick.call($('send')); } catch (e) {}
       var bot = null;
       for (var j = 0; j < 40 && !bot; j++) { bot = hist.slice(base).filter(function (m) { return m.role === 'bot' && !m.voiceNote; })[0] || null; if (!bot) await sleep(100); }
+      voiceBot = bot;
       if (!bot) { if ($('ta').value === q) $('ta').value = keep; var why = lastToast(); return { error: (why && why !== toastBefore ? why : '') || 'Chưa gửi được yêu cầu. Kiểm tra kết nối rồi thử lại.' }; }
       if ($('ta').value === '' && keep && keep !== q) $('ta').value = keep;
       var t0 = Date.now();
@@ -3172,6 +3175,13 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
       if (bot.status === 'error') return { error: String(bot.text || 'Lỗi không rõ') };
       if (bot.status !== 'done') return { error: 'Yêu cầu vẫn đang xử lý — kết quả sẽ hiện trong khung chat.' };
       return { text: String(bot.text || '') };
+    }
+    var voiceBot = null;
+    function voiceProgress() { // 2.83.0: Huyền LIVE nói "anh chờ Huyền xíu, Huyền đang …" theo đúng bước đang chạy
+      var b = voiceBot; if (!b || b.status === 'done' || b.status === 'error') return '';
+      var st = (b.steps && b.steps.length) ? b.steps[b.steps.length - 1] : '';
+      st = typeof st === 'string' ? st : (st && (st.text || st.label)) || '';
+      return String(st || b.text || '').replace(/\s+/g, ' ').trim().slice(-140);
     }
     function voiceNote(role, text) {
       text = String(text || '').trim(); if (!text) return;
@@ -3184,7 +3194,12 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
       subtitle: 'Trợ lý IDECO · Trò chuyện trực tiếp',
       workletUrl: function () { return new URL('live-pcm.js', location.href).href; },
       mountLauncher: function (btn) { btn.style.padding = '6px 9px'; btn.style.fontSize = '11.5px'; var top = $('topBar'), ref = $('clearChatTop'); if (top) top.insertBefore(btn, ref || null); },
-      role: 'VAI TRÒ: trợ lý bán hàng & trợ lý ban giám đốc trên HUYỀN MOBILE của IDECO. Khi ERP bật, yêu cầu chạy trên máy tính trạm (tồn kho, công nợ, doanh số, giá, đơn hàng…); khi ERP tắt, Huyền AI trên điện thoại trả lời (sản phẩm, tư vấn, đọc tài liệu/ảnh). Lệnh lên đơn chỉ được soạn sẵn vào ô nhập, người dùng tự bấm Gửi.',
+      role: ['VAI TRÒ: Huyền là NHÂN VIÊN trợ lý Ban giám đốc & trợ lý bán hàng trên HUYỀN MOBILE của IDECO — nghe việc → xác nhận ngắn → tự làm → báo cáo lại như đồng nghiệp, không bắt người dùng tự thao tác.',
+        'Khi ERP bật: mọi việc chạy trên máy tính trạm (tồn kho, công nợ, doanh số, giá, đơn hàng, in phiếu…); khi ERP tắt: Huyền AI trên điện thoại trả lời (sản phẩm, tư vấn, đọc tài liệu/ảnh).',
+        'LÊN ĐƠN BẰNG GIỌNG NÓI: hỏi từng ý còn thiếu (khách, sản phẩm, số lượng, chiết khấu); tên khách / tên thuốc nghe gần đúng thì vẫn dùng — máy trạm tự dò tên gần nhất. Đọc lại tóm tắt một câu, người dùng đồng ý thì gọi ask_huyen với "XÁC NHẬN LÊN ĐƠN: <nội dung đơn>" để Huyền lên đơn và lưu đơn luôn, rồi báo số đơn / kết quả.',
+        'Nhiều khách một lúc: tạo lần lượt và lưu hết; xong đọc tổng kết số đơn thành công và đơn cần kiểm tra lại.',
+        'Số liệu (tồn kho, công nợ, doanh số): nói kết luận và con số chính trước, rồi hỏi có cần chi tiết, xuất file hay gửi Zalo không.'].join('\n'),
+      progress: voiceProgress,
       toolDescription: 'Giao việc cho bộ não HUYỀN MOBILE (ERP qua máy tính trạm khi bật, hoặc Huyền AI trên điện thoại). Trả về kết quả để Huyền báo cáo bằng lời.',
       greeting: 'Chào người dùng thật ngắn gọn, tự nhiên (một câu) và hỏi Huyền giúp gì.',
       userName: function () { return (st.cfg && st.cfg.name) || ''; },
@@ -3201,7 +3216,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
         };
         inp.click();
       },
-      micDeniedText: 'Cần cho phép micro: vào Cài đặt điện thoại → trình duyệt (hoặc ứng dụng Huyền) → Micro → Cho phép, rồi bấm ▶ Bắt đầu.'
+      micDeniedText: 'Cần cho phép micro: vào Cài đặt điện thoại → trình duyệt (hoặc ứng dụng Huyền) → Micro → Cho phép, rồi bấm lại 🎙 LIVE.'
     });
     window.HuyenMobileLive = live;
   })();

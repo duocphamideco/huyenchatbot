@@ -1,0 +1,7 @@
+HUYỀN MOBILE 2.83.0 — HUYỀN LIVE ĐỒNG NHẤT (lõi 2.4.0, giống IDECO SUITE 1.4.2)
+- MỘT giọng nữ miền Nam (Sài Gòn) dịu dàng, tự nhiên, cố định cho mọi cuộc gọi.
+- Bấm 🎙 LIVE là vào cuộc gọi luôn (1 chạm).
+- Việc lâu trên máy trạm ERP: Huyền chủ động "anh chị chờ Huyền xíu nha, Huyền đang …" theo đúng bước đang chạy.
+- LÊN ĐƠN BẰNG GIỌNG NÓI như trợ lý thật: Huyền hỏi ý còn thiếu → đọc lại tóm tắt đơn → anh/chị nói "đúng rồi" → Huyền LÊN ĐƠN và lưu luôn trên ERP rồi báo kết quả
+  (trước đây chỉ soạn sẵn vào ô nhập). Tên khách / tên thuốc nghe gần đúng vẫn được, máy trạm tự dò tên gần nhất.
+- Cài: tải TẤT CẢ file lên chỗ đang lưu HUYỀN MOBILE (có huyen-live-core.js mới), mở app, kéo xuống tải lại.
