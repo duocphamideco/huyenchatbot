@@ -1,0 +1,7 @@
+HUYỀN MOBILE 2.84.0 — KHÓA GIỌNG KORE (lõi HUYỀN LIVE 2.5.0)
+- Nút 🎙 LIVE HUYỀN: khóa cứng giọng KORE — nữ, miền Nam (Sài Gòn), dịu dàng.
+- Không đọc giọng từ Firebase/cài đặt; khi chuyển khóa dự phòng hoặc model dự phòng vẫn giữ KORE.
+- Chỉ dẫn nói luôn kèm "giọng KORE nữ miền Nam dịu dàng, không đổi giọng/vùng miền suốt phiên".
+CÀI ĐẶT
+1) HUYỀN MOBILE (huyenchatbot): tải đè index.html, sw.js, huyen-live-core.js lên GitHub; mở app, kéo xuống tải lại (2 lần nếu còn thấy v2.83.0).
+2) IDECO SUITE (Huyền KPI-QLKH): chép huyen-live-core.js này đè lên file cùng tên trong thư mục extension → chrome://extensions → bấm ⟳ Tải lại.
