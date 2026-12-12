@@ -1,0 +1,25 @@
+HUYỀN MOBILE 2.86.0 — HUYỀN LIVE (lõi 2.7.0)
+
+👥 CHẾ ĐỘ HỌP CỦA HUYỀN LIVE
+
+BẬT: bấm nút "👥 Chế độ họp" trên màn hình HUYỀN LIVE (trước hoặc trong lúc gọi);
+     hoặc nói "Huyền tham gia cuộc họp này nhé"; hoặc chọn mẫu lệnh nhóm "Họp & bàn thảo".
+TẮT: bấm lại nút, hoặc nói "Huyền, họp xong rồi" → trở về trò chuyện 2 người như cũ.
+
+KHI ĐANG HỌP (màn hình chuyển màu tím):
+- Huyền im lặng lắng nghe cả phòng; mọi người nói với nhau, im lặng lâu bao nhiêu cũng được.
+- Huyền CHỈ trả lời khi:
+  • có người gọi tên "Huyền ..." (Huyền ơi cho ý kiến, Huyền xem báo cáo của Hương...);
+  • người vừa hỏi đang đáp lại câu Huyền vừa hỏi (trong khoảng 12 giây);
+  • Huyền thấy điểm thật sự quan trọng → luôn mở đầu "Huyền xin phép góp ý..." (2-3 câu).
+- Lớp chặn tiếng: chưa ai gọi tên mà Huyền định nói thì app tự tắt tiếng lượt đó.
+  Huyền cũng không tự tra cứu hay làm việc khi chưa ai nhờ.
+- Ngắt câu dài hơn một chút để người nói ngập ngừng không bị Huyền chen vào.
+- Ghi biên bản thô (giờ + lời nói). Hỏi "Huyền tóm tắt cuộc họp" → kết luận, việc giao (ai – hạn), vấn đề còn mở.
+- Cuộc họp dài vẫn giữ kết nối; có thể ⏸ Tạm dừng giữa giờ rồi ▶ Tiếp tục.
+
+LƯU Ý: nếu trong phòng có người tên Huyền thật, gọi họ cũng có thể khiến trợ lý Huyền lên tiếng —
+       khi đó nói "Huyền trợ lý" hoặc bấm 🎙 Tắt micro lúc cần.
+
+Đã có từ 2.85.0: ⏸ Tạm dừng / ▶ Tiếp tục giữ mạch câu chuyện; Huyền là trợ lý Giám đốc (chú Triết).
+Cập nhật: đưa toàn bộ thư mục lên GitHub Pages (thay file cũ) rồi mở lại app.

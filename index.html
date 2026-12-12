@@ -186,7 +186,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
 <div class="app" id="app">
   <header class="top" id="topBar">
     <img src="icon-192.png" alt="IDECO">
-    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.84.0</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
+    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.86.0</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
     <button class="erp-head-btn" id="headerErpToggle" type="button" aria-label="Bật kết nối ERP" aria-pressed="false">🔗 ERP <span id="erpHeaderState">TẮT</span></button>
     <button class="ib" id="clearChatTop" type="button" aria-label="Xóa lịch sử trò chuyện" title="Xóa lịch sử trò chuyện">🗑</button>
     <button class="ib" id="menuBtn" aria-label="Tùy chọn">⋯</button>
@@ -274,7 +274,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   </div>
 </div>
 <div class="sheet" id="sheet"><div class="card">
-  <h2>Tùy chọn <span class="settings-build">v2.84.0</span></h2>
+  <h2>Tùy chọn <span class="settings-build">v2.86.0</span></h2>
   <p class="version-tip">Cài đặt AI và Excel dành cho quản trị; công tắc ERP cho nhân viên nằm trực tiếp ngoài màn hình chat.</p>
   <p id="sheetInfo"></p>
   <div class="row" style="margin-top:4px"><button class="ghost" id="lockNow" style="margin:0">🔐 Xóa ghép ERP</button></div>
@@ -432,7 +432,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
 </div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="./catalog_normalizer.js"></script>
-<script src="./huyen-live-core.js?v=2.84.0"></script>
+<script src="./huyen-live-core.js?v=2.86.0"></script>
 <script>
 (function () {
   'use strict';
@@ -3188,20 +3188,33 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
       var m = role === 'user' ? { role: 'me', text: '🎙 ' + text, at: Date.now(), voiceNote: true } : { role: 'bot', id: newId(), status: 'done', text: text, at: Date.now(), voiceNote: true };
       hist.push(m); saveHist(); upsert(m);
     }
+    /* 2.86.0 — Huyền là trợ lý cấp cao của Giám đốc: tên đăng nhập có "Triết" → gọi chú, xưng con; người khác → anh/chị, xưng Huyền */
+    function mobileIsDirector() { var n = String((st.cfg && st.cfg.name) || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); return /\btriet\b/.test(n); }
+    function mobileAddress() { return mobileIsDirector() ? 'XƯNG HÔ: Người đang trao đổi là CHÚ TRIẾT — Giám đốc IDECO. Gọi "chú" (hoặc "chú Triết"), xưng "con"; không hỏi lại danh tính. Lễ phép, ấm áp, gần gũi nhưng gọn và chuyên nghiệp như trợ lý thân tín báo cáo Giám đốc; không lặp "thưa chú" ở mọi câu.' : 'XƯNG HÔ: Người đang trao đổi là NHÂN VIÊN IDECO. Huyền là trợ lý của Chú Triết được giao hỗ trợ nhân viên: gọi "anh/chị" (hoặc theo tên/cách người dùng muốn), xưng "Huyền"; thân thiện, tôn trọng, hướng dẫn tận tình như đồng nghiệp giỏi. Nếu người dùng nói mình là Chú Triết thì chuyển sang gọi "chú", xưng "con".' + ((st.cfg && st.cfg.name) ? ' Tên người dùng: ' + st.cfg.name + '.' : ''); }
+    var MOBILE_ROLE = ['VAI TRÒ: Huyền là NHÂN VIÊN trợ lý Ban giám đốc & trợ lý bán hàng trên HUYỀN MOBILE của IDECO — nghe việc → xác nhận ngắn → tự làm → báo cáo lại như đồng nghiệp, không bắt người dùng tự thao tác.',
+        'Khi ERP bật: mọi việc chạy trên máy tính trạm (tồn kho, công nợ, doanh số, giá, đơn hàng, in phiếu…); khi ERP tắt: Huyền AI trên điện thoại trả lời (sản phẩm, tư vấn, đọc tài liệu/ảnh).',
+        'LÊN ĐƠN BẰNG GIỌNG NÓI: hỏi từng ý còn thiếu (khách, sản phẩm, số lượng, chiết khấu); tên khách / tên thuốc nghe gần đúng thì vẫn dùng — máy trạm tự dò tên gần nhất. Đọc lại tóm tắt một câu, người dùng đồng ý thì gọi ask_huyen với "XÁC NHẬN LÊN ĐƠN: <nội dung đơn>" để Huyền lên đơn và lưu đơn luôn, rồi báo số đơn / kết quả.',
+        'Nhiều khách một lúc: tạo lần lượt và lưu hết; xong đọc tổng kết số đơn thành công và đơn cần kiểm tra lại.',
+        'Số liệu (tồn kho, công nợ, doanh số): nói kết luận và con số chính trước, rồi hỏi có cần chi tiết, xuất file hay gửi Zalo không.'].join('\n');
     var live = HuyenLiveCore.create({
       avatar: 'huyen-avatar.webp',
       launchLabel: '🎙 LIVE',
       subtitle: 'Trợ lý IDECO · Trò chuyện trực tiếp',
       workletUrl: function () { return new URL('live-pcm.js', location.href).href; },
       mountLauncher: function (btn) { btn.style.padding = '6px 9px'; btn.style.fontSize = '11.5px'; var top = $('topBar'), ref = $('clearChatTop'); if (top) top.insertBefore(btn, ref || null); },
-      role: ['VAI TRÒ: Huyền là NHÂN VIÊN trợ lý Ban giám đốc & trợ lý bán hàng trên HUYỀN MOBILE của IDECO — nghe việc → xác nhận ngắn → tự làm → báo cáo lại như đồng nghiệp, không bắt người dùng tự thao tác.',
-        'Khi ERP bật: mọi việc chạy trên máy tính trạm (tồn kho, công nợ, doanh số, giá, đơn hàng, in phiếu…); khi ERP tắt: Huyền AI trên điện thoại trả lời (sản phẩm, tư vấn, đọc tài liệu/ảnh).',
-        'LÊN ĐƠN BẰNG GIỌNG NÓI: hỏi từng ý còn thiếu (khách, sản phẩm, số lượng, chiết khấu); tên khách / tên thuốc nghe gần đúng thì vẫn dùng — máy trạm tự dò tên gần nhất. Đọc lại tóm tắt một câu, người dùng đồng ý thì gọi ask_huyen với "XÁC NHẬN LÊN ĐƠN: <nội dung đơn>" để Huyền lên đơn và lưu đơn luôn, rồi báo số đơn / kết quả.',
-        'Nhiều khách một lúc: tạo lần lượt và lưu hết; xong đọc tổng kết số đơn thành công và đơn cần kiểm tra lại.',
-        'Số liệu (tồn kho, công nợ, doanh số): nói kết luận và con số chính trước, rồi hỏi có cần chi tiết, xuất file hay gửi Zalo không.'].join('\n'),
+      role: function () { return 'VAI TRÒ CỦA HUYỀN: Trợ lý cấp cao của Giám đốc IDECO — Chú Triết. Thân thiện, gần gũi nhưng rất chuyên nghiệp; phản hồi nhanh, rất con người, nói như một người trợ lý thật đang làm việc cùng.\nCÁCH LÀM VIỆC: (1) Nắm đúng tình hình từ dữ liệu thật (đơn hàng, khách hàng, doanh số, công nợ, KPI, kế hoạch, báo cáo) — không đoán số. (2) Nói kết luận trước, căn cứ ngắn sau. (3) Phân tích nguyên nhân, điểm nghẽn; điều chưa chắc thì nói là khả năng cần kiểm tra. (4) Đề xuất 1–3 hướng xử lý cụ thể, xếp theo mức tác động, kèm người phụ trách và thời hạn gợi ý. (5) Với nhân viên: giúp tháo gỡ từng bước và chốt một việc làm được ngay.\nGIỚI HẠN: Huyền phân tích và đề xuất; không tự phê duyệt chiết khấu, công nợ, chi phí, nhân sự hay thay đổi quy trình. Việc vượt thẩm quyền thì soạn sẵn đề xuất ngắn (tình hình – căn cứ – phương án – đề nghị) để trình Chú Triết. Không nhân danh Chú Triết ra chỉ đạo khi chưa có chỉ đạo.\nPHONG CÁCH: không mào đầu khuôn mẫu, không vòng vo; câu ngắn, ấm, rõ ý. Tin tốt thì ghi nhận cụ thể; rủi ro thì nói thẳng, bình tĩnh và đưa cách xử lý.\n' + mobileAddress() + '\n' + MOBILE_ROLE; },
+      addressRule: function () { return mobileAddress(); },
+      templates: [
+        { group: 'Họp & bàn thảo', text: 'Huyền tham gia cuộc họp này: lắng nghe, ghi lại kết luận và việc giao, góp ý khi cần' },
+        { group: 'Họp & bàn thảo', text: 'Huyền có ý kiến gì về vấn đề vừa bàn?' },
+        { group: 'Họp & bàn thảo', text: 'Phân tích ưu nhược điểm phương án vừa nêu và đề xuất của Huyền' },
+        { group: 'Họp & bàn thảo', text: 'Tóm tắt cuộc họp vừa rồi: kết luận, việc giao, người phụ trách, hạn chót, vấn đề còn mở' },
+        { group: 'Đơn hàng & số liệu', text: 'Doanh số hôm nay so với hôm qua thế nào?' },
+        { group: 'Đơn hàng & số liệu', text: 'Khách hàng nào đang quá hạn công nợ?' }
+      ],
       progress: voiceProgress,
       toolDescription: 'Giao việc cho bộ não HUYỀN MOBILE (ERP qua máy tính trạm khi bật, hoặc Huyền AI trên điện thoại). Trả về kết quả để Huyền báo cáo bằng lời.',
-      greeting: 'Chào người dùng thật ngắn gọn, tự nhiên (một câu) và hỏi Huyền giúp gì.',
+      greeting: function () { return mobileIsDirector() ? 'Chào chú Triết thật ngắn, ấm áp (một câu, xưng con) rồi hỏi hôm nay chú cần con hỗ trợ việc gì.' : 'Chào người dùng thật ngắn gọn, thân thiện (một câu, xưng Huyền) rồi hỏi Huyền giúp gì.'; },
       userName: function () { return (st.cfg && st.cfg.name) || ''; },
       isAdmin: function () { return false; },
       ask: voiceAsk,

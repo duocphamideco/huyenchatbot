@@ -1,10 +1,10 @@
-/* HUYỀN TRỢ LÝ — v2.84.0
+/* HUYỀN TRỢ LÝ — v2.86.0
    Giữ cách cài PWA bản gốc: manifest id /huyenchatbot/, start_url ./, scope ./.
    Network-first cho giao diện, offline fallback; không chặn kích hoạt nếu thiếu một tệp.
    Không can thiệp API, Firebase, ERP, và không xóa cache của app khác.
 */
-var CACHE = 'huyen-tro-ly-v2-84-0';
-var SHELL = ['./', './index.html', './manifest.json', './ai-gate.js', './catalog_normalizer.js', './huyen-live-core.js?v=2.84.0', './live-pcm.js', './huyen-avatar.webp', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+var CACHE = 'huyen-tro-ly-v2-85-0';
+var SHELL = ['./', './index.html', './manifest.json', './ai-gate.js', './catalog_normalizer.js', './huyen-live-core.js?v=2.86.0', './live-pcm.js', './huyen-avatar.webp', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', function(event) {
   self.skipWaiting();
