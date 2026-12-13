@@ -1,0 +1,34 @@
+HUYỀN LIVE • MỜI HỌP VÀ TRÒ CHUYỆN LIÊN TỤC
+
+Bắt đầu
+Mở LIVE và cho phép micro. Hãy thông báo cho người dự họp và chỉ bật khi mọi người đồng ý. Giọng nói và nội dung có thể được gửi đến dịch vụ AI đã cấu hình. Một số ứng dụng cũng ghi lời nhận dạng vào lịch sử chat.
+
+1. Trao đổi thông thường
+Huyền trả lời tự nhiên qua nhiều lượt. Không cần gọi tên trước mỗi câu. Khi muốn chuyển sang thảo luận cùng nhân viên, bấm Mời họp.
+
+2. Mời họp
+• Nút Tiếp tục đứng yên. Huyền nghe và ghi nhận. Đầu câu hãy gọi “Huyền ơi” rồi nói luôn yêu cầu. Huyền trả lời một lượt và chờ gọi lại. Huyền không tự xin phép chen lời hoặc nói khi phòng yên lặng.
+• Chạm Tiếp tục một lần. Nút hiện “● Tiếp tục · BẬT” và nhấp nháy liên tục. Chú có thể hỏi nối tiếp bao nhiêu lượt tùy ý, không phải gọi tên. Bật nút không phát lại câu cũ. Hãy nói câu mới.
+• Chạm lại khi muốn trao đổi với nhân viên. Huyền dừng phát tiếng và trở về nghe họp. Nếu chưa tắt, Huyền có thể hiểu lời của bất cứ ai gần micro là câu hỏi dành cho mình.
+• Muốn rời chế độ họp và trở lại trò chuyện thông thường, bấm Về chat thường. Nút Tiếp tục chỉ dành cho chế độ họp.
+• Tắt micro để trao đổi riêng. Tạm dừng ngắt thu và phát. Nối lại cuộc gọi dùng để trở lại sau tạm dừng. Kết thúc cuộc gọi trước khi chuyển sang cuộc họp mới.
+
+Ví dụ
+Chú nói “Huyền ơi, tóm tắt giúp chú phần đã thống nhất.” Huyền trả lời và im lặng.
+Chú bấm Tiếp tục rồi hỏi “Còn việc của phòng kinh doanh thì sao?”, sau đó hỏi “Ai chưa chốt thời hạn?”. Huyền trả lời từng câu. Bấm lại để tắt trước khi mời nhân viên báo cáo.
+Cuối buổi, gọi “Huyền ơi, lập biên bản họp từ đầu đến giờ. Tách kết luận, đầu việc, người phụ trách, hạn và nội dung còn mở. Điều gì chưa nghe rõ thì ghi là chưa xác nhận.”
+
+Họp kéo dài
+Giữ ứng dụng ở phía trước, màn hình sáng, nguồn điện và mạng ổn định. Khi được thiết bị cho phép, Huyền yêu cầu duy trì màn hình sáng trong họp. Sau khi nối lại mạng, kiểm tra trạng thái micro và nút Tiếp tục. Chế độ tự nối lại có giới hạn số lần thử, phụ thuộc khóa dịch vụ và quyền sử dụng. Khi mất mạng, máy khóa, ứng dụng bị hệ điều hành dừng hoặc micro bị ngắt, có thể thiếu lời. Hãy nhắc lại phần quan trọng sau khi có mạng.
+Bộ nhớ họp tạm giữ tối đa 3.000 lượt ghi nhận gần nhất. Khi dữ liệu dài, phần tóm tắt chọn các dòng có dấu hiệu kết luận và phần gần nhất. Hỏi tóm tắt ở từng mốc, đối chiếu tên người và số liệu rồi lưu biên bản trước khi kết thúc. Đây không phải bản ghi âm nguyên văn. Không tự nhận diện chắc chắn từng người nói.
+
+Chọn đúng bản
+• HUYEN_LIVE_V20_8.html là File Tổng chính. Dùng tại vị trí web hiện có, giữ tên đích nếu trang đang gọi theo tên cũ.
+• HUYEN_QUAN_LY_2.91.0.apk là bản thử Android riêng, giữ logo IDECO và bản vá trạng thái ERP. Cài song song, không tự chuyển tài khoản hoặc cấu hình cũ. Kỹ thuật kiểm tra trước khi dùng dữ liệu thật. Không tắt bảo vệ của thiết bị.
+• HUYEN_MOBILE_2.87.1.zip dành cho Huyền Mobile web thường. HUYENKPI_MOBILE_1.0.34.zip dành cho trang KPI. Cập nhật bên trong đúng thư mục web đang sử dụng sau khi sao lưu. Tải lại trang.
+• HUYEN_MOBILE_2.88.1_ERP_DIRECT.zip là bản web cũ có điều kiện triển khai cùng nguồn ERP. Chú không có quyền cài lên SKYIT nên bỏ qua gói này. Bản Android không đòi hỏi cài thêm trên máy chủ.
+• IDECO_SUITE_1.5.3_CAI_DAT.zip dành cho PC. Giải nén toàn bộ và cập nhật theo quy trình IDECO Suite hiện tại. Bản Tổng tương thích trong CAP_NHAT_FILE_TONG giữ nguyên tên gốc. Dùng File Tổng V20.8 cho trang chính.
+• Các bản mới chưa được triển khai lên website. Hãy dùng tài khoản thử nghiệm để đối chiếu chức năng trước khi phát hành.
+
+Phạm vi kiểm tra
+Đã kiểm tra mã JavaScript, mô phỏng luồng hội thoại, nút nhấp nháy bật/tắt, chặn lời, ghi nhận cuộc họp và tự nối lại. Đã kiểm tra cấu trúc và chữ ký gói APK bằng mã cục bộ. Chưa họp thật qua micro hoặc đo độ trễ trên thiết bị. Không có bảo đảm ứng dụng nghe liên tục khi chạy nền.
