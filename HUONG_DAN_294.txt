@@ -1,0 +1,25 @@
+HUYỀN LIVE | IDECO
+Dùng đúng gói tương ứng với ứng dụng đang chạy. Sao lưu bản cũ và dữ liệu trước khi thay đổi.
+• File tổng HUYEN_LIVE_V21_1.html dùng theo cách mở hoặc nhập file tổng hiện tại.
+• IDECO_SUITE_1.5.6.zip gồm các extension và file tổng tương thích trong CAP_NHAT_FILE_TONG. Giải nén rồi cập nhật thư mục IDECO_SUITE cũ và bấm Tải lại trên chrome://extensions. Tránh chạy hai bản đồng thời.
+• HUYEN_KPI_WEB_1.0.37.zip và hai gói HUYEN_MOBILE dành cho trang web tương ứng. Cập nhật trên nơi đang lưu web, đóng tab cũ rồi mở lại. Bản 2.87 dùng trạm, bản 2.88 dùng ERP Direct.
+• APK Android cá nhân cấp riêng, không nằm trong bộ dùng chung.
+• Đã gỡ mật khẩu kết nối ERP khỏi danh sách dự phòng có sẵn của KPI. Nếu module cần mật khẩu này, hãy dùng cấu hình riêng đã cấp. Các thiết lập nội bộ khác vẫn giữ nguyên. Không phát hành công khai.
+HỘI THOẠI VÀ ĐƠN HÀNG
+• Giữ giọng Kore, hướng dẫn nhấn giọng tự nhiên. Khi bàn công việc, Huyền được hướng dẫn trả lời ngắn rồi đề xuất một hành động cụ thể. Độ biểu cảm tùy dịch vụ giọng nói.
+• Đơn bán có lệnh rõ ràng và đủ dữ liệu sẽ tự lưu sau kiểm tra trên ứng dụng có quyền ERP. Đơn từ ảnh trên Android cần duyệt. Nếu có nghi ngờ, xác nhận lại thông tin bằng cả câu lệnh. Chờ mã đơn mới, kiểm tra danh sách ERP trước khi thử lại nếu mất mạng. Chỉ dùng trên thiết bị có người được phép lên đơn. Trong họp hãy tắt Tiếp tục khi chuyển sang nói với người khác.
+• Poster báo giá cần thống nhất sản phẩm, giá, thuế, chính sách, thời gian, bố cục và kênh đăng. Đối chiếu chữ, số và điều kiện trên ảnh trước khi gửi.
+• Sổ việc tạm dùng trong cửa sổ Live hiện tại. Không đồng bộ, không gửi nhân viên, không đặt báo thức. Tải lại hoặc đóng trang sẽ mất sổ. Ghi lại các việc quan trọng trong hệ thống kế hoạch chính thức.
+CÂU MẪU
+“Huyền ơi, xem kế hoạch tuần của Lan. Còn thiếu bao nhiêu so với mục tiêu và hôm nay nên làm gì trước?”
+“Ghi việc cho Lan gọi lại năm nhà thuốc đang phân vân về giá, ghi phản hồi từng nơi trước 16 giờ thứ Sáu.”
+“Đọc sổ việc của Lan.”  “Đánh dấu việc V1 đã xong.”
+“Làm poster báo giá gửi đại lý qua Zalo. Hỏi chú từng phần trước khi làm.”
+“Tra giá và chính sách cho khách [tên], sản phẩm [mã], số lượng [số]. Chỉ tra cứu.”
+Kiểm tra sau cập nhật
+1. Mở LIVE rồi bấm Bắt đầu. Cho phép micro và bật âm lượng đa phương tiện. Dùng khóa Google có quyền dùng Live và tạo giọng nói Kore. Báo tiến độ dùng thêm lượt tạo giọng nói, có thể tính phí. Mất mạng hoặc không đủ quyền có thể chỉ hiện chữ.
+2. Thử “Huyền ơi, đọc báo cáo tuần này của [tên nhân viên]”. Với tác vụ nhanh Huyền trả kết quả ngay. Khi chờ lâu, Huyền báo tiến độ và nhường lời nếu đang có tiếng nói.
+3. Thử “Huyền ơi, xuất PDF đơn hàng có sẵn mã [mã đơn]”. Kiểm tra mã và tệp trong chat. Chỉ coi là xuất thành công khi có tệp đúng đơn.
+4. Mời họp giữ chế độ nghe. Gọi tên để yêu cầu hoặc bật Tiếp tục để trao đổi nhiều lượt. Bấm lại để ngừng nói. Thao tác này không hủy giao dịch đã gửi.
+5. Kết nối yêu cầu phiên đăng nhập và quyền được cấp trên từng hệ thống. Không đọc mật khẩu qua micro.
+Đã kiểm thử bằng dữ liệu giả lập. Cần đối chiếu với dữ liệu thật trong phiên đăng nhập của công ty trước khi áp dụng rộng rãi.
