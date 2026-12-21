@@ -96,7 +96,7 @@
   'use strict';
   if (!root || root.IDECO_AI_GATE) return;
 
-  var VERSION = '1.2.0';
+  var VERSION = '1.2.1';
   var GATE_URL = 'https://minhtriet-bb978-default-rtdb.firebaseio.com/ideco_ai_gate.json';
   // Mật khẩu quản trị mặc định (chỉ lưu mã băm PBKDF2). Sau khi đã lưu cổng lần đầu, quản trị được xác minh
   // bằng cách giải mã "phong bì quản trị" trên Firebase, nên có thể đổi mật khẩu quản trị trong bảng Cài đặt.
@@ -219,7 +219,8 @@
     document.addEventListener('ideco-ai-gate:set', function (e) { var v = e && typeof e.detail === 'string' ? e.detail : ''; storeOp(v ? 'set' : 'remove', v); });
   }
   if (MODE === 'web' && hasDoc) {
-    document.addEventListener('ideco-ai-gate:changed', function () { invalidate(); });
+    document.addEventListener('ideco-ai-gate:changed', function () { resetState(); });
+    root.addEventListener('storage',function(ev){if(ev.key===PW_KEY||ev.key===null){resetState();ensure(true);}});
   }
   try {
     if (hasExtStorage && chrome.storage.onChanged) chrome.storage.onChanged.addListener(function (ch, area) {
@@ -230,7 +231,7 @@
   /* ---------------- trạng thái cổng ---------------- */
   // status: 'open' (quản trị chưa bật cổng) | 'ok' | 'need_pw' | 'bad_pw' | 'locked' (quản trị tạm khóa) | 'offline'
   var st = { status: 'unknown', checkedAt: 0, okAt: 0, rev: null, keys: null, msg: '' };
-  var inflight = null, revoked = false;
+  var inflight = null;
   var origFetch = (typeof root.fetch === 'function') ? root.fetch.bind(root) : null;
   function invalidate() { st.checkedAt = 0; }
   function resetState() { st = { status: 'unknown', checkedAt: 0, okAt: 0, rev: null, keys: null, msg: '' }; }
@@ -271,7 +272,14 @@
     if (st.status === 'ok' && st.rev === gate.rev && st.keys) { st.checkedAt = now; st.okAt = now; return st; }
     var cached = await sessGet();
     var pw = await getPw();
-    if (!pw) { st = { status: revoked ? 'bad_pw' : 'need_pw', checkedAt: now, okAt: 0, rev: gate.rev, keys: null, msg: revoked ? 'Mật khẩu AI cũ đã bị quản trị vô hiệu hóa. Vui lòng nhập mật khẩu AI mới.' : 'Cần nhập mật khẩu AI để dùng tính năng AI.' }; return st; }
+    if (!pw) {
+      st = {status:'need_pw',checkedAt:now,okAt:0,rev:gate.rev,keys:null,msg:'Trình duyệt này chưa có mật khẩu AI. Nhập mật khẩu AI hiện hành ở mục Nhân viên để mở khóa.'};
+      return st;
+    }
+    if (!gate.rev || !gate.staff.ct || !gate.staff.iv || !gate.staff.salt || !root.crypto || !root.crypto.subtle) {
+      st={status:'config_error',checkedAt:now,okAt:0,rev:gate.rev,keys:null,msg:'Chưa đọc được cấu hình AI. Mở trang bằng HTTPS và kiểm tra cấu hình Firebase.'};
+      return st;
+    }
     if (cached && cached.rev === gate.rev && cached.pwTag === await pwTag(pw, gate.rev) && cached.keys) {
       st = { status: 'ok', checkedAt: now, okAt: now, rev: gate.rev, keys: cached.keys, sched: cleanSched(cached.sched), msg: '' }; return st;
     }
@@ -284,14 +292,18 @@
         keys.kie = await keepKey(keys.kie); keys.google = await keepKey(keys.google);
         if (!keys.kie.length && !keys.google.length) { st = { status: 'key_locked', checkedAt: now, okAt: 0, rev: gate.rev, keys: null, msg: 'API Key đã bị khóa vĩnh viễn.' }; return st; }
       }
-      revoked = false;
+
       st = { status: 'ok', checkedAt: now, okAt: now, rev: gate.rev, keys: keys, sched: sched, msg: '' };
       await sessSet({ rev: gate.rev, pwTag: await pwTag(pw, gate.rev), keys: keys, sched: sched });
       return st;
     } catch (e) {
-      revoked = true;
+
+      if(!e||e.name!=='OperationError'){
+        st={status:'config_error',checkedAt:now,okAt:0,rev:gate.rev,keys:null,msg:'Cấu hình AI chưa đồng bộ. Kiểm tra kết nối và phiên bản trên Firebase.'};
+        return st;
+      }
       await clearPwIf(pw);
-      st = { status: 'bad_pw', checkedAt: now, okAt: 0, rev: gate.rev, keys: null, msg: 'Mật khẩu AI đã được quản trị thay đổi (hoặc không đúng). Vui lòng nhập mật khẩu AI mới.' };
+      st = { status: 'bad_pw', checkedAt: now, okAt: 0, rev: gate.rev, keys: null, msg: 'Mật khẩu AI đã lưu không mở được cấu hình hiện hành. Nhập lại mật khẩu AI ở mục Nhân viên.' };
       return st;
     }
   }
@@ -353,6 +365,7 @@
   function ensure(force) {
     var ttl = (st.status === 'ok' || st.status === 'open' || st.status === 'locked') ? TTL : (st.status === 'offline' ? 10000 : 0);
     if (!force && st.checkedAt && Date.now() - st.checkedAt < ttl) return Promise.resolve(st);
+    if (force && inflight) return inflight.then(function(){return ensure(true);});
     if (!inflight) inflight = evaluate().catch(function (e) { st.msg = String(e && e.message || e); return st; }).then(function (r) { inflight = null; emit(); return r; });
     return inflight;
   }
@@ -534,10 +547,19 @@
     pw = String(pw || '');
     var gate;
     try { gate = await fetchGate(); } catch (_) { throw new Error('Không kết nối được Firebase để kiểm tra mật khẩu — kiểm tra mạng rồi thử lại.'); }
-    if (!gate || !gate.staff) { await setPw(pw); return ensure(true); }
+    if (!gate || !gate.staff) return ensure(true);
+    if (gate.keyLocked || gate.locked) return ensure(true);
+    if(!gate.rev||!gate.staff.ct||!gate.staff.salt||!gate.staff.iv||!root.crypto||!root.crypto.subtle)
+      throw Error('Cấu hình AI chưa đầy đủ. Kiểm tra Firebase và mở trang bằng HTTPS.');
     try { var p = await open(pw, gate.staff); if (!p || p.rev !== gate.rev) throw 0; }
-    catch (_) { throw new Error('Mật khẩu AI không đúng.'); }
-    await setPw(pw); invalidate(); return ensure(true);
+    catch (err) {
+      if(!err||err.name!=='OperationError')throw Error('Cấu hình quyền AI chưa đồng bộ. Kiểm tra Firebase rồi thử lại.');
+      throw Error('Mật khẩu AI chưa khớp với cấu hình hiện hành. Kiểm tra chữ hoa, chữ thường và khoảng trắng.');
+    }
+    await setPw(pw);
+    if(MODE==='web'&&!csPresent()&&lsGet(PW_KEY)!==pw)throw Error('Mật khẩu AI đã xác minh nhưng trình duyệt không lưu được. Hãy cho phép lưu dữ liệu trang.');
+    resetState();
+    return ensure(true);
   }
 
   /* ---------------- giao diện (chỉ trong trang có DOM) ---------------- */
@@ -576,7 +598,7 @@
       '<h2>🔐 Quyền dùng AI · IDECO</h2><p class="sub">Tính năng AI chỉ chạy khi nhập đúng mật khẩu AI hiện hành. Khi quản trị đổi mật khẩu, mọi máy dùng mật khẩu cũ bị khóa AI.</p>' +
       '<div class="st" id="st"></div>' +
       '<div class="tabs"><button id="tS">Nhân viên</button><button id="tA">Quản trị</button></div>' +
-      '<div id="pS"><label for="sp">Mật khẩu AI</label><input id="sp" type="password" autocomplete="off" placeholder="Nhập mật khẩu AI do quản trị cấp">' +
+      '<div id="pS"><p class="hint">Mật khẩu AI được quản lý riêng với mật khẩu mở Huyền Mobile và mật khẩu ERP.</p><label for="sp">Mật khẩu AI</label><input id="sp" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Nhập mật khẩu AI hiện hành">' +
       '<div class="row"><button class="p" id="bS">Mở khóa AI</button><button class="g" id="bX">Đóng</button></div></div>' +
       '<div id="pA" class="hide"><label for="ap">Mật khẩu quản trị</label><input id="ap" type="password" autocomplete="off" placeholder="Mật khẩu riêng của quản trị">' +
       '<div class="row"><button class="g" id="bL">Tải cấu hình hiện tại</button></div>' +
@@ -615,7 +637,7 @@
     function msg(t, kind) { var m = $('m'); m.textContent = t; m.className = 'msg' + (kind ? ' ' + kind : ''); }
     function tabTo(t) { $('pS').classList.toggle('hide', t !== 'staff'); $('pA').classList.toggle('hide', t !== 'admin'); $('tS').classList.toggle('on', t === 'staff'); $('tA').classList.toggle('on', t === 'admin'); }
     function showSt() {
-      var map = { ok: '✅ AI đang mở khóa trên máy này', open: '⚪ Quản trị chưa bật cổng khóa AI', need_pw: '🔒 Chưa nhập mật khẩu AI', bad_pw: '🔒 Mật khẩu AI cũ đã bị vô hiệu', locked: '⛔ Quản trị đang tạm khóa toàn bộ AI', key_locked: '⛔ API Key đã bị KHÓA VĨNH VIỄN', offline: '⚠️ Không kiểm tra được (mất mạng)', unknown: '… đang kiểm tra' };
+      var map = { ok: '✅ AI đang mở khóa trên máy này', open: '⚪ Quản trị chưa bật cổng khóa AI', need_pw: '🔒 Chưa nhập mật khẩu AI', bad_pw: '🔒 Cần xác minh lại mật khẩu AI', config_error: '⚠ Cấu hình AI chưa đồng bộ', locked: '⛔ Quản trị đang tạm khóa toàn bộ AI', key_locked: '⛔ API Key đã bị KHÓA VĨNH VIỄN', offline: '⚠️ Không kiểm tra được (mất mạng)', unknown: '… đang kiểm tra' };
       var ps = publicState();
       map.schedule = '⏰ Đang ngoài giờ cho phép dùng AI';
       $('st').textContent = 'Trạng thái: ' + (map[ps.status] || ps.status) + (st.status === 'ok' ? ' · Lịch hôm nay: ' + ps.today : '') + (st.rev ? ' · phiên bản ' + st.rev : '');
@@ -629,7 +651,7 @@
     $('bS').onclick = function () { busy($('bS'), async function () {
       var v = $('sp').value; if (!v) throw new Error('Nhập mật khẩu AI.');
       var s = await unlock(v); $('sp').value = '';
-      if (s.status === 'ok' || s.status === 'open') { msg('Đã mở khóa AI trên máy này.', 'ok'); setTimeout(close, 900); } else msg(s.msg || 'Chưa mở được.', 'err');
+      if (s.status === 'ok' || s.status === 'open') { msg(s.status==='open'?'Quản trị chưa bật cổng AI.':'Đã mở khóa AI trên máy này.', 'ok'); setTimeout(close, 900); } else msg(s.msg || 'Chưa mở được.', 'err');
     }); };
     $('sp').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('bS').click(); });
     $('bL').onclick = function () { busy($('bL'), async function () {
