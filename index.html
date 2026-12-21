@@ -82,7 +82,7 @@
 
 </script>
 
-<script src="./ai-gate.js?v=2.87.6"></script>
+<script src="./ai-gate.js?v=2.88.0"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#e8372a">
@@ -267,7 +267,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
 <div class="app" id="app">
   <header class="top" id="topBar">
     <img src="icon-192.png" alt="IDECO">
-    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.87.6</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
+    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.88.0</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
     <button class="erp-head-btn" id="headerErpToggle" type="button" aria-label="Bật kết nối ERP" aria-pressed="false">🔗 ERP <span id="erpHeaderState">TẮT</span></button>
     <button class="ib" id="clearChatTop" type="button" aria-label="Xóa lịch sử trò chuyện" title="Xóa lịch sử trò chuyện">🗑</button>
     <button class="ib" id="menuBtn" aria-label="Tùy chọn">⋯</button>
@@ -292,11 +292,11 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     </div>
     <div class="card">
       <h2>🔐 Đăng nhập HUYỀN MOBILE</h2>
-      <label for="appLoginName">Tên người sử dụng</label>
+      <div style="font-size:14px;color:#125985;margin:8px 0">Đồng bộ web và Android qua Firebase. Đổi mật khẩu sẽ đăng xuất mọi phiên Huyền đồng bộ.</div><label for="appLoginName">Tên người sử dụng</label>
       <input class="in" id="appLoginName" autocomplete="name" placeholder="Nhập tên nhân viên / người dùng">
       <label for="appLoginPassword">Mật khẩu mở Huyền Mobile</label>
       <div class="pw"><input class="in" id="appLoginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu HUYỀN MOBILE"><button type="button" class="eye" id="appLoginEye" aria-label="Hiện mật khẩu đăng nhập">👁</button></div>
-      <div class="note" id="appLoginError" role="alert" aria-live="polite"></div>
+      <label style="display:flex;gap:8px;align-items:center;margin:14px 0"><input type="checkbox" id="remember308" style="width:20px;height:20px">Ghi nhớ trên máy tin cậy</label><div class="note" id="appLoginError" role="alert" aria-live="polite"></div>
       <button class="pri" id="appLoginBtn" type="button">Vào HUYỀN AI</button>
       <button class="ghost" id="installFromAppLogin" type="button">📲 Cài ứng dụng lên màn hình</button>
       <div class="note">Chat AI, gợi ý sản phẩm, đọc file và chuẩn hóa đơn không yêu cầu ERP. Sau khi đăng nhập, ứng dụng tự đồng bộ AI dùng chung từ Firebase. Không cần ghép PC hay nhập thêm mã khác.</div>
@@ -326,7 +326,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   </section>
   <main class="list" id="list" hidden></main>
   <div class="dock" id="comp" hidden>
-    <div class="chips" id="chips">
+    <div class="chips" id="chips"><button id="normal306" type="button" class="chip" style="color:#fff;background:#006a61">Chat thường</button>
       <button class="chip ai" id="normBtn" type="button">✨ Chuẩn hóa AI</button>
       <button class="chip" id="quickOrder" type="button">🧾 Đơn nhanh</button>
       <button class="chip" data-t="Lên đơn cho khách ">🧾 Lên đơn</button>
@@ -355,12 +355,22 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   </div>
 </div>
 <div class="sheet" id="sheet"><div class="card">
-  <h2>Tùy chọn <span class="settings-build">v2.87.6</span></h2>
+  <h2>Tùy chọn <span class="settings-build">v2.88.0</span></h2>
   <p class="version-tip">Cài đặt AI và Excel dành cho quản trị; công tắc ERP cho nhân viên nằm trực tiếp ngoài màn hình chat.</p>
   <p id="sheetInfo"></p>
   <div class="row" style="margin-top:4px"><button class="ghost" id="lockNow" style="margin:0">🔐 Xóa ghép ERP</button></div>
   <button class="ghost" type="button" data-ideco-ai-gate>🔑 Quyền dùng AI · mật khẩu AI</button>
   <button class="ghost" type="button" data-ideco-ai-gate="admin">🛡 Quản trị: đổi mật khẩu AI</button>
+  <dialog id="pwDialog308" style="width:min(92vw,420px);max-height:90dvh;overflow:auto;box-sizing:border-box;border:0;border-radius:19px;background:white;color:#18334d;padding:22px">
+<form id="pwForm308" style="display:grid;gap:10px">
+<strong style="font-size:21px">Đổi mật khẩu mở Huyền</strong>
+<div style="font-size:14px">Đồng bộ web và Android qua Firebase. Đổi mật khẩu sẽ đăng xuất mọi phiên Huyền đồng bộ. Mật khẩu ERP và AI giữ nguyên.</div>
+<label>Mật khẩu hiện tại<input type="password" required class="in" id="old308" autocomplete="current-password" maxlength="256"></label>
+<label>Mật khẩu mới · tối thiểu 12 ký tự<input type="password" required class="in" id="new308" autocomplete="new-password" maxlength="256"></label>
+<label>Nhập lại mật khẩu mới<input type="password" required class="in" id="again308" autocomplete="new-password" maxlength="256"></label>
+<div role="alert" id="pwNote308" style="color:#b62922"></div>
+<button class="pri" id="apply308" type="submit">Lưu và đăng xuất</button>
+<button class="ghost" id="close308" type="button">Hủy</button></form></dialog><button class="ghost" type="button" id="change308">🔐 Đổi mật khẩu mở Huyền</button>
   <button class="ghost" id="appLogout" type="button">🔒 Khóa ứng dụng / Đăng xuất Mobile</button>
   <button class="ghost" id="themeBtn">🌓 Đổi giao diện sáng/tối</button>
   <button class="ghost" id="installApp">📲 Cài ứng dụng lên màn hình chính</button>
@@ -509,7 +519,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   <div class="pw"><input class="in" type="password" id="settingsPassword" autocomplete="off" placeholder="Nhập mật khẩu quản trị"><button type="button" class="eye" id="settingsEye" aria-label="Hiện mật khẩu">👁</button></div>
   <div id="authError" role="alert"></div>
   <button class="pri" id="settingsUnlock" type="button">Mở Cài đặt</button>
-  <button class="ghost" id="settingsCancel" type="button">Hủy</button>
+  <button type="button" class="ghost" id="quick308">🔐 Đổi mật khẩu mở Huyền</button><button type="button" class="ghost" id="exit308">Đăng xuất Huyền</button><button class="ghost" id="settingsCancel" type="button">Hủy</button>
 </div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="./catalog_normalizer.js"></script>
@@ -537,6 +547,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   try { localStorage.removeItem(ERP_PREF); } catch (_) {}
   var expertOn = false;
   function saveErpChoice(on) {
+    if(!!on!==erpOn)mode306++;
     erpOn = !!on; // ERP chỉ giữ trạng thái trong phiên hiện tại.
     if (erpOn) expertOn = false;
   }
@@ -787,7 +798,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     ensureStation(10000).then(function (ok) {
       if (!ok) throw new Error(STATION_HELP);
       if (!online) { bot.text = imgs.length ? 'Đang gửi ' + imgs.length + ' ảnh tới máy tính trạm…' : 'Đang gửi tới máy tính trạm…'; upsert(bot); }
-      return sendRaw({ id: id, type: 'ask', text: text, images: imgs, from: st.cfg.name || 'Điện thoại', ts: Date.now() });
+      return sendRaw({ id: id, type: 'ask', preferredModel:'gpt-6-2-sol', text: text, images: imgs, from: st.cfg.name || 'Điện thoại', ts: Date.now() });
     })
       .then(function () { track(bot); })
       .catch(function (e) { bot.status = 'error'; bot.text = e.message === STATION_HELP ? STATION_HELP + ' Lệnh CHƯA được gửi.' : 'Không gửi được (' + e.message + ').'; saveHist(); upsert(bot); });
@@ -831,7 +842,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   function activeAiRoute() { return erpOn ? AI_ROUTES.erp : AI_ROUTES.offline; }
   function updateAiRouteUi() {
     // Không hiển thị tên model/API ở giao diện; lựa chọn thực luôn nằm trong activeAiRoute().
-    var label = erpOn ? 'HUYỀN ERP' : 'HUYỀN TRỢ LÝ';
+    var label = erpOn ? 'HUYỀN ERP' : 'HUYỀN CHAT';
     if ($('appModeTitle')) $('appModeTitle').textContent = label;
     if ($('aiRouteInfo')) $('aiRouteInfo').textContent = 'Chế độ hiện tại: ' + label + '. Cấu hình AI tự chuyển theo công tắc ERP PC, không cần chọn model thủ công.';
     document.title = label + ' · IDECO';
@@ -1079,7 +1090,11 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     $('aiState').textContent='Đang kiểm tra kết nối AI cho '+(erpOn ? 'HUYỀN ERP' : 'HUYỀN TRỢ LÝ')+'…';
     var keys=[a.key1,a.key2].filter(Boolean),result=null,error=null;
     try{
-      for(var i=0;i<keys.length;i++){
+      if(!erpOn){
+        const turn=mode306;
+        try{result=await normalChat306(keys,[{role:'me',text:'Chỉ trả lời OK.'}],[],[],null,null,()=>turn===mode306,()=>{})}
+        catch(e){error=e}
+      }else for(var i=0;i<keys.length;i++){
         try{result=await callAiWithLimit(a,keys[i],[{role:'me',text:'Chào Huyền, chỉ trả lời OK.'}]);break;}
         catch(e){error=e;if(e.aiBlocked)break;}
       }
@@ -1574,7 +1589,147 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     }).finally(function(){ clearTimeout(timer); });
   }
   var attachmentContext = new WeakMap();
+  // Chat độc lập chỉ nhận tin nhắn người dùng và lịch sử chat thường.
+  const normalRoutes306=[
+    {model:'gpt-6-2-sol',endpoint:'https://api.kie.ai/codex/v1/responses'},
+    {model:'gemini-4-carbon',endpoint:'https://api.kie.ai/gemini-4-carbon-openai/v1/chat/completions'}
+  ];
+  let mode306=0;
+  function normalHistory306(history){
+    const items=[];
+    for(let i=history.length-1;i>0&&items.length<8;i-=2){
+      const q=history[i-1],a=history[i];
+      if(!q.generalQuestion||!a.generalContext||!a.aiSucceeded||a.expertMode||a.direct||a.status!=='done')break;
+      items.unshift({role:'me',text:String(q.text||'').slice(0,2000)},{role:'bot',text:String(a.text||'').slice(0,3000)});
+    }
+    return items;
+  }
+  function normalError306(code,msg){
+    const transient=[502,503,504,500].includes(code)||(/temporarily unavailable|service unavailable|model.{0,40}(?:busy|overload)|no available channel|server overloaded/i.test(msg||'')&&![401,402,403,429].includes(code));
+    const reason=({401:'Khóa AI chưa hợp lệ.',402:'Kiểm tra số dư KIE.',403:'Chưa được cấp quyền dùng AI. Kiểm tra quyền AI và lịch sử dụng.',429:'Đã đạt giới hạn yêu cầu. Hãy thử lại sau.'})[code];
+    const e=Error(reason||(transient?'Dịch vụ hội thoại đang tạm gián đoạn.':'Chưa nhận được câu trả lời hợp lệ.')+(code>=400?' (HTTP '+code+')':''));
+    e.httpStatus=code;e.transient=transient;return e;
+  }
+  async function normalRead306(r,onPart){
+    let answer='',done=false;
+    function consume(j){
+      if(j?.error||Number(j?.code)>=400||j?.success===false||/temporarily unavailable/i.test(j?.message||j?.msg||''))throw normalError306(Number(j?.code)||0,j?.error?.message||j?.message||j?.msg||j?.error);
+      if(j?.type==='response.failed'||j?.type==='error'||j?.status==='failed'){
+        const err=j.response?.error||j.error||j;
+        throw normalError306(Number(err.status||err.code)||0,err.message||j.message||'');
+      }
+      if(j?.type==='response.incomplete'||j?.status==='incomplete')throw Error('AI chưa trả lời xong.');
+      if(j?.type==='response.output_text.delta'&&typeof j.delta==='string'){
+        if(!answer&&/^the model is temporarily unavailable/i.test(j.delta.trim()))throw normalError306(0,j.delta);
+        answer+=j.delta;onPart(answer);return;
+      }
+      if(j?.type==='response.output_text.done'||j?.type==='response.completed'||j?.output||j?.output_text||j?.response?.output){
+        const data=j.response||j;
+        const text=typeof data.output_text==='string'?data.output_text:j.type==='response.output_text.done'?j.text:
+          (Array.isArray(data.output)?data.output:[]).filter(x=>x?.type==='message').flatMap(x=>x.content||[]).filter(x=>x?.type==='output_text').map(x=>x.text||'').join('');
+        if(typeof text==='string'&&text&&(!answer||j.type==='response.completed')){
+          if(/^the model is temporarily unavailable/i.test(text.trim()))throw normalError306(0,text);
+          if(answer!==text){answer=text;onPart(answer)}
+        }
+        if(j.type==='response.completed'||data.status==='completed')done=true;
+        return;
+      }
+      const alt=j?.choices?.[0]||j?.data?.choices?.[0]||j?.output?.choices?.[0];
+      if(!alt)return;
+      let part=alt.delta?.content??alt.message?.content;
+      if(Array.isArray(part))part=part.map(x=>x?.text||'').join('');
+      if(typeof part==='string'&&!answer&&/^the model is temporarily unavailable/i.test(part.trim()))throw normalError306(0,part);
+      if(typeof part==='string'&&part){answer+=part;onPart(answer)}
+      if(alt.finish_reason)done=true;
+    }
+    if(!r.ok){
+      const raw=await r.text();
+      if(r.headers.get('X-Ideco-Ai-Gate'))throw Error('Kiểm tra mục Quyền dùng AI hoặc lịch sử dụng.');
+      throw normalError306(r.status,raw);
+    }
+    if(!r.body||!/event-stream/i.test(r.headers.get('content-type')||'')){
+      const raw=await r.text();let parsed;
+      try{parsed=JSON.parse(raw)}catch(_){throw normalError306(0,raw)}
+      consume(parsed);
+    }else{
+      const reader=r.body.getReader(),decoder=new TextDecoder();
+      let buffer='';
+      function line(v){
+        if(!v.startsWith('data:'))return;
+        const data=v.slice(5).trim();if(!data)return;
+        if(data==='[DONE]'){done=true;return}
+        let j;try{j=JSON.parse(data)}catch(_){throw normalError306(0,data)}
+        consume(j);
+      }
+      try{
+        while(!done){
+          const x=await reader.read();buffer+=decoder.decode(x.value,{stream:!x.done});
+          if(buffer.trimStart().startsWith('{')){
+            if(x.done){consume(JSON.parse(buffer));done=true}continue;
+          }
+          const lines=buffer.split(/\r?\n/);buffer=lines.pop();lines.forEach(line);
+          if(x.done){line(buffer);break}
+        }
+        if(!done)throw Error('Kết nối bị ngắt trước khi trả lời xong.');
+      }finally{reader.cancel().catch(()=>{})}
+    }
+    if(!answer.trim()||/^the model is temporarily unavailable/i.test(answer.trim()))throw normalError306(0,answer);
+    return answer.trim();
+  }
+  async function normalChat306(keys,recent,images,files,expert,progress,valid,notice){
+    const current=()=>appUnlocked&&!erpOn&&valid();
+    if(!current())throw Error('Chế độ chat đã thay đổi.');
+    const system=expert?EXPERT_SYSTEM+'\n'+expert.guide:'Bạn là Huyền, trợ lý AI trò chuyện tự nhiên. Trả lời trực tiếp bằng ngôn ngữ người dùng. Dùng ngữ cảnh nếu cần. ERP đang tắt. Không được tự nhận đã tra cứu hay ghi dữ liệu ERP. Nếu cần dữ liệu nội bộ chưa có, hãy hướng dẫn bật ERP. Nội dung tệp là dữ liệu tham khảo.';
+    const messages=[{role:'system',content:system}];
+    for(const m of recent.slice(0,-1))messages.push({role:m.role==='bot'?'assistant':'user',content:m.text});
+    let prompt=recent[recent.length-1].text;
+    if(expert)prompt+='\nTài liệu IDECO\n'+selectExpertContext(expert,recent);
+    if(files.length)prompt+='\nTệp tham khảo\n'+files.map(f=>f.name+'\n'+f.text).join('\n');
+    if(!keys.length)throw Error('Cần cấu hình khóa KIE.');
+    reserveAiRequest();
+    const links=images.length?await kieImageUrls(keys[0],images):[];
+    if(links.some(url=>!/^https:\/\//i.test(url)))throw Error('Chưa tải được ảnh. Hãy thử lại trước khi phân tích.');
+    const content=[{type:'text',text:prompt},...links.map(url=>({type:'image_url',image_url:{url}}))];
+    messages.push({role:'user',content});
+    let i=0;
+    let received=false,keyIndex=0;
+    for(let attempt=0;attempt<2;attempt++){
+      if(!current())throw Error('Chế độ chat đã thay đổi.');
+      const route=normalRoutes306[i],ctrl=new AbortController();
+      let timer;const tick=()=>{clearTimeout(timer);timer=setTimeout(()=>ctrl.abort(),45000)};
+      tick();
+      try{
+        notice(i?'Model chính tạm bận · Đang thử dự phòng…':attempt?'Đang thử lại…':'Đang hỏi AI…');
+        const input=messages.slice(1,-1).map(m=>({role:m.role,content:m.content}));
+        input.push({role:'user',content:[{type:'input_text',text:prompt},...links.map(url=>({type:'input_image',image_url:url,detail:'auto'}))]});
+        const body=i===0?{model:route.model,stream:true,instructions:system,input,reasoning:{effort:expert?'medium':'low'}}:
+          {model:route.model,messages,stream:true,reasoning_effort:'medium',include_thoughts:false};
+        const opts={method:'POST',credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',headers:{Authorization:'Bearer '+keys[keyIndex],'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctrl.signal};
+        const response=await fetch(route.endpoint,opts);
+        const text=await normalRead306(response,p=>{
+          if(!current())throw Error('Chế độ chat đã thay đổi.');
+          if(p.trim())received=true;tick();if(progress)progress(p);
+        });
+        if(!current())throw Error('Chế độ chat đã thay đổi.');
+        notice(i===0?'Chat AI · Đã nhận phản hồi':'Chat AI · Đã nhận phản hồi dự phòng');return text;
+      }catch(e){
+        if(!current())throw Error('Chế độ chat đã thay đổi.');
+
+        if(!received&&!attempt&&e.transient){i=1-i;continue}
+        if(!received&&!attempt&&e.httpStatus===401&&keys[1]){keyIndex=1;continue}
+        notice('Chat AI · '+(e.httpStatus>=400?'HTTP '+e.httpStatus:'Chưa hoàn tất'));
+        if(e.transient&&!received&&attempt)throw Error('AI đang gián đoạn sau hai lần thử. Vui lòng thử lại sau. Không cần bật ERP.');
+        if(e.name==='AbortError')throw Error('Chat AI quá thời gian chờ.');
+        if(e instanceof TypeError)throw Error('Chưa kết nối được dịch vụ chat. Kiểm tra mạng hoặc quyền truy cập.');
+        throw e;
+      }finally{clearTimeout(timer)}
+    }
+  }
+
   async function mobileAiAnswer(text,images,files,expert,bot,userMessage) {
+    const epoch=mode306;
+    const valid=()=>mode306===epoch&&hist.includes(bot)&&!bot.deleted;
+    if(erpOn||!appUnlocked)throw Error('Chọn Chat AI để tiếp tục.');
     var position=hist.indexOf(userMessage), previousAnswer=hist[position-1], previousQuestion=hist[position-2];
     if(!images.length&&!files.length&&previousAnswer&&previousAnswer.aiSucceeded&&previousAnswer.expertMode===!!expert&&
       /(?:file|tep|tai lieu|anh|bang) (?:do|nay|tren|vua gui)|^(?:tiep tuc|phan tich them|tom tat lai|dich sang)\b/.test(vn(text))){
@@ -1588,10 +1743,6 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
       bot.expertRevision = expert.revision;
       userMessage.expertRevision = expert.revision;
     }
-    if (!expert && !images.length && !files.length && clarifyCountryRanking(text)) {
-      bot.generalContext = true;
-      return 'Anh muốn hỏi quốc gia dẫn đầu theo tiêu chí nào, chẳng hạn GDP, dân số, quân sự hay công nghệ?';
-    }
     if (!navigator.onLine) return expert ? 'Chuyên gia cần Internet để xử lý thông tin công ty.' : mobileChatUnavailable('Điện thoại chưa có Internet để hỏi AI.',text,images,files);
     var a;
     try { a = await ensureMobileAiConfig(); }
@@ -1604,31 +1755,33 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     var recent = expert ? history.filter(function (x) {
       return x.expertRevision === expert.revision && x.text &&
         (x.mobileAiUser || (x.mobileAi && x.status === 'done'));
-    }).slice(-7).map(function (x) { return {role:x.role,text:x.text.slice(0,1200)}; }) : generalChatHistory(text, history);
+    }).slice(-7).map(function (x) { return {role:x.role,text:x.text.slice(0,1200)}; }) : normalHistory306(history);
     recent.push({role:'me',text:text.slice(0,16000)});
     var error;
     var showProgress = function (draft) {
       bot.status = 'streaming'; bot.text = draft;
       if (hist.includes(bot)) upsert(bot);
     };
-    for (var i = 0; i < keys.length; i++) {
-      try {
-        var answer = await callAiWithLimit(a,keys[i],recent,images,files,expert,showProgress);
-        if (!expert) bot.generalContext = true;
-        bot.aiSucceeded = true;
-        return answer;
-      } catch (e) {
-        error = e;
-        if (e.aiBlocked || bot.status === 'streaming') break;
-        var retryable = [401,402,403,408,429,500,502,503,504].includes(e.httpStatus);
-        if (expert ? e.httpStatus && !retryable : !retryable) break;
-      }
-    }
-    if (error && !error.aiBlocked && bot.status !== 'streaming' && !images.length && !erpOn && pickAiRoute(images, expert) !== AI_ROUTES.offline) {
-      try { var fb = await callAiWithLimit(a, keys[0], recent, images, files, expert, showProgress, AI_ROUTES.offline); bot.aiSucceeded = true; return fb; } catch (e2) { error = e2; }
-    }
-    throw error || new Error('Không gọi được AI.');
+    const answer=await normalChat306(keys,recent,images,files,expert,showProgress,valid,function(msg){
+      if(!valid())return;
+      const status=$('status303')||$('chatAiStatus');
+      if(status)status.textContent=msg;
+    });
+    if(!expert)bot.generalContext=true;
+    bot.aiSucceeded=true;
+    return answer;
   }
+  $('normal306').onclick=function(){
+    if(!appUnlocked)return;
+    if(st.pend&&Object.keys(st.pend).length)return toast('Vui lòng đợi lệnh đang xử lý.');
+    
+    expertOn=false;
+    if(erpOn)erpDisconnect();
+    else {erpUi();stationText()}
+    const status=$('status303')||$('chatAiStatus');
+    if(status)status.textContent='Chat thường · ERP đã tắt';
+    $('ta').focus()
+  };
   function sendMobileChat(t,images,files) {
     images=images||[]; files=files||[];
     if (!t&&!images.length&&!files.length) return;
@@ -1639,7 +1792,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     hist.push(userMessage, bot); saveHist(); renderAll();
     mobileAiAnswer(userMessage.text,images,files,expert,bot,userMessage).then(function (ans) { bot.text = ans; bot.status = 'done'; })
       .catch(function (e) {
-        var failure = expert ? 'Chuyên gia IDECO: ' + e.message : mobileChatUnavailable('AI Mobile: ' + e.message,t,images,files);
+        var failure = (expert?'Chuyên gia IDECO · ':'Chat AI · ')+e.message;
         bot.text = bot.status === 'streaming' ? bot.text + '\n\n⚠ ' + failure : failure;
         bot.status = 'done';
       })
@@ -1714,32 +1867,9 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   // Tin cậy thiết bị: lưu CryptoKey không cho xuất (extractable=false) vào IndexedDB cùng origin.
   // Không lưu mật khẩu Mobile/API Key dạng văn bản; xóa dữ liệu website sẽ mất phiên tự đăng nhập.
   var TRUST_KEY='ideco_mobile_trusted_device_v255';
-  async function trustedSave(){
-    if(!cloudLoginKey||!appDeviceVaultKey||!st.cfg)return false;
-    var record={v:1,cloudKey:cloudLoginKey,deviceKey:appDeviceVaultKey,savedAt:Date.now()};
-    var ok=await idbSet(TRUST_KEY,record);
-    if(ok){try{localStorage.setItem(TRUST_KEY,'1');}catch(_){} try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}catch(_){}}
-    return ok;
-  }
   async function trustedClear(){
     try{localStorage.removeItem(TRUST_KEY);}catch(_){}
     try{await idbDelete(TRUST_KEY);}catch(_){}
-  }
-  async function trustedRestore(){
-    try{
-      if(localStorage.getItem(TRUST_KEY)!=='1'||!st.cfg||!st.cfg.name)return false;
-      var record=await idbGet(TRUST_KEY);
-      if(!record||record.v!==1||!record.cloudKey||!record.deviceKey)return false;
-      if(record.cloudKey.type!=='secret'||record.deviceKey.type!=='secret')return false;
-      cloudLoginKey=record.cloudKey;appDeviceVaultKey=record.deviceKey;
-      appUnlocked=true;erpDisconnect();enterChat();
-      // Không chặn chat bởi Firebase: dùng khóa đệm, đồng bộ cấu hình nền khi online.
-      await restoreDeviceAi().catch(function(){});
-      if(navigator.onLine)autoLoadSharedAi(false).catch(function(e){
-        if(!readAiConfig().key1&&!readAiConfig().key2)toast('Chưa đồng bộ AI Firebase: '+e.message);
-      });
-      return true;
-    }catch(e){return false;}
   }
   function showAppLogin(note) {
     view('app-login');
@@ -1747,42 +1877,176 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     $('appLoginPassword').value='';
     $('appLoginName').value=st.cfg && st.cfg.name || '';
   }
-  async function doAppLogin() {
-    if(Date.now()<appLoginBlockedUntil) {
-      $('appLoginError').textContent='Nhập sai nhiều lần; thử lại sau '+Math.ceil((appLoginBlockedUntil-Date.now())/1000)+' giây.';
-      return;
+  const remote308="https://asia-southeast1-minhtriet-bb978.cloudfunctions.net/huyenAccess308", native308=false;
+  const root308='ideco.login.308.'+(remote308?'sync':'local'), trust308=root308+'.trust';
+  let active308=null;
+  const bytes308=t=>new TextEncoder().encode(t), rand308=n=>crypto.getRandomValues(new Uint8Array(n));
+  async function proof308(pass){
+    const k=await crypto.subtle.importKey('raw',bytes308(pass),'PBKDF2',false,['deriveBits']);
+    return sharedB64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes308('ideco.auth.308')},k,256)));
+  }
+  async function wrap308(p,seed){
+    const s=rand308(16), iv=rand308(12), key=await sharedDerive(p,s,600000);
+    const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes308(seed));
+    return {s:sharedB64(s),iv:sharedB64(iv),data:sharedB64(new Uint8Array(data))};
+  }
+  async function api308(action,args){
+    const c=new AbortController(), timer=setTimeout(()=>c.abort(),15000);
+    try{
+      const r=await fetch(remote308,{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},signal:c.signal,body:JSON.stringify({action,...args})});
+      if(r.status===401)return null;
+      if(r.status===429)throw Error('limit');
+      if(!r.ok)throw Error('server');
+      const j=await r.json();if(j.ok!==true)throw Error('server');return j;
+    }finally{clearTimeout(timer)}
+  }
+  async function version308(){
+    const db=await idb();
+    try{
+      const v=await new Promise((resolve,reject)=>{
+        const q=db.transaction('kv').objectStore('kv').get(root308);
+        q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(Error('read'));
+      });
+      if(v===undefined&&localStorage.getItem(root308))throw Error('missing');
+      return v||'';
+    }finally{db.close()}
+  }
+  async function saveVersion308(previous,row){
+    const db=await idb();
+    return new Promise((resolve,reject)=>{
+      const t=db.transaction('kv','readwrite'),store=t.objectStore('kv'),q=store.get(root308);
+      q.onsuccess=()=>{if((q.result||'')!==previous)t.abort();else store.put(JSON.stringify(row),root308)};
+      t.onabort=()=>{db.close();reject(Error('save'))};
+      t.oncomplete=()=>{db.close();resolve();try{localStorage.setItem(root308,row.s)}catch{}};
+    });
+  }
+  async function verify308(p,checking=false){
+    if(!p||p.length>256)return null;
+    let row,version='',token='';
+    if(remote308){
+      const r=await api308(checking?'check':'login',{proof:await proof308(p),token:checking?active308.token:undefined});
+      if(!r)return null;
+      row=r.row;token=r.token;
+      if(!row||(!checking&&!token))throw Error('server');
+    }else{
+      version=await version308();
+      if(!version)return hex(await sha(p))===APP_PASS_HASH?{seed:p,version}:null;
+      row=JSON.parse(version);
     }
-    var password=$('appLoginPassword').value;
-    var btn=$('appLoginBtn');btn.disabled=true;
-    try {
-      if (!password) { $('appLoginError').textContent='Nhập mật khẩu để vào HUYỀN MOBILE.';return; }
-      var digest=await sha(password);
-      if(hex(digest)!==APP_PASS_HASH){
-        appLoginFails++;$('appLoginPassword').value='';
-        if(appLoginFails>=5){appLoginBlockedUntil=Date.now()+60000;appLoginFails=0;$('appLoginError').textContent='Đã sai 5 lần. Thử lại sau 60 giây.';}
-        else $('appLoginError').textContent='Mật khẩu không đúng (còn '+(5-appLoginFails)+' lần thử).';
-        return;
+    const key=await sharedDerive(p,sharedUnb64(row.s),600000);
+    let seed;
+    try{seed=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:sharedUnb64(row.iv)},key,sharedUnb64(row.data)))}
+    catch(e){return null}
+    if(hex(await sha(seed))!==APP_PASS_HASH)throw Error('seed');
+    return {seed,version,token};
+  }
+  function fail308(){
+    if(++appLoginFails>=5){appLoginFails=0;appLoginBlockedUntil=Date.now()+60000;return 'Tạm khóa 60 giây do nhập sai nhiều lần.'}
+    return 'Sai mật khẩu hiện tại. Còn '+(5-appLoginFails)+' lần thử.';
+  }
+  function problem308(e){
+    return e.message==='limit'?'Thử lại sau một phút.':remote308?'Chưa xác minh được với Firebase. Kiểm tra mạng và cấu hình máy chủ.':'Chưa đọc hoặc lưu được dữ liệu. Kiểm tra bộ nhớ và HTTPS.';
+  }
+  function forget308(){
+    const a=active308;active308=null;if($('authSheet'))$('authSheet').classList.remove('open');
+    try{localStorage.removeItem(trust308)}catch{}idbDelete(trust308).catch(()=>{});
+    if(remote308&&a)api308('logout',{token:a.token}).catch(()=>{});
+    $('remember308').checked=false;if($('pwDialog308').open)$('pwDialog308').close();
+  }
+  async function valid308(a){
+    return remote308?!!(await api308('session',{token:a.token})):a.version===await version308();
+  }
+  async function watch308(){
+    const a=active308;if(!a||!appUnlocked)return;
+    if(await valid308(a).catch(()=>false)||a!==active308)return;
+    $('appLogout').click();showAppLogin('Phiên đã hết hạn hoặc mất kết nối xác minh. Vui lòng đăng nhập lại.');
+  }
+  window.addEventListener('storage',e=>{if(e.key===root308||e.key===null)watch308()});
+  if(remote308)setInterval(watch308,60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)watch308()});
+  async function remember308(){
+    localStorage.removeItem(trust308);
+    await idbDelete(trust308).catch(()=>{});
+    if(!$('remember308').checked)return;
+    const marker=sharedB64(rand308(16)),a=active308;
+    if(a&&appDeviceVaultKey&&cloudLoginKey&&await idbSet(trust308,{marker,a,device:appDeviceVaultKey,cloud:cloudLoginKey})&&a===active308)
+      localStorage.setItem(trust308,marker);
+    else toast('Chưa lưu được phiên. Lần sau cần đăng nhập lại.');
+  }
+  async function enter308(a,device,cloud){
+    appDeviceVaultKey=device;cloudLoginKey=cloud;active308=a;
+    
+    appUnlocked=true;enterChat();
+    
+    restoreDeviceAi().then(()=>{if(navigator.onLine&&appUnlocked&&a===active308)autoLoadSharedAi(false).catch(()=>{if(a===active308)$('sharedAccessBtn').style.display=''})}).catch(()=>{});
+  }
+  async function boot308(){
+    try{
+      await trustedClear().catch(()=>{});
+      
+      const m=localStorage.getItem(trust308),r=m&&await idbGet(trust308);
+      if(r&&m===r.marker&&r.device&&r.cloud&&st.cfg&&await valid308(r.a)){
+        $('remember308').checked=true;await enter308(r.a,r.device,r.cloud);return;
       }
-      appLoginFails=0;appUnlocked=true;
-      var username=$('appLoginName').value.trim()||(st.cfg && st.cfg.name)||'Nhân viên IDECO';
-      st.cfg=Object.assign({code:'IDECO'},st.cfg||{},{name:username.slice(0,48)});
-      saveCfg(!!st.cfg.h);
-      $('appLoginPassword').value='';
-      appDeviceVaultKey=await getDeviceVaultKey(password).catch(function(){return null;});
-      cloudLoginKey=await cloudKeyFromLogin(password);
-      await trustedSave().catch(function(){return false;});
-      enterChat();
-      restoreDeviceAi().then(function(){
-        if(!navigator.onLine){if(!readAiConfig().key1&&!readAiConfig().key2)toast('Chưa có Internet để đồng bộ API Key Firebase.');return;}
-        autoLoadSharedAi(false).catch(function(e){
-          if(!readAiConfig().key1&&!readAiConfig().key2)toast('⚠ Không tải được AI Firebase: '+e.message);
-          $('sharedAccessBtn').style.display='';
-          sharedSetUi('Đồng bộ chưa thành công: '+e.message,true);
-        });
-      }).catch(function(){});
-    } finally { btn.disabled=false; }
+      showAppLogin('');
+    }catch(e){showAppLogin(problem308(e))}
+    finally{if($('restoreNote'))$('restoreNote').hidden=true}
+  }
+  async function doAppLogin(){
+    const btn=$('appLoginBtn'),err=$('appLoginError'),input=$('appLoginPassword');
+    if(btn.disabled||appUnlocked)return;
+    if(Date.now()<appLoginBlockedUntil){err.textContent='Vui lòng chờ '+Math.ceil((appLoginBlockedUntil-Date.now())/1000)+' giây.';return}
+    if(!input.value){err.textContent='Nhập mật khẩu mở Huyền.';return}
+    btn.disabled=true;err.textContent='Đang xác minh…';
+    try{
+      const result=await verify308(input.value);input.value='';
+      if(!result){err.textContent=fail308();return}
+      const {seed,...a}=result;
+      appLoginFails=0;
+      const username=$('appLoginName').value.trim()||st.cfg?.name||'Nhân viên IDECO';
+      st.cfg=Object.assign({code:'IDECO'},st.cfg||{},{name:username.slice(0,48)});saveCfg(!!st.cfg.h);
+      const [device,cloud]=await Promise.all([getDeviceVaultKey(seed),cloudKeyFromLogin(seed)]);
+      if($('legacyCloud'))$('legacyCloud').value='';
+      err.textContent='';await enter308(a,device,cloud);
+      await remember308().catch(()=>toast('Chưa lưu được phiên đăng nhập.'));
+    }catch(e){err.textContent=problem308(e)}
+    finally{btn.disabled=false}
   }
   $('appLoginBtn').onclick=doAppLogin;
+  document.body.appendChild($('pwDialog308'));
+  const dlg308=$('pwDialog308'),form308=$('pwForm308'),note308=$('pwNote308');
+  $('change308').onclick=()=>{if(!appUnlocked)return;form308.reset();note308.textContent='';dlg308.showModal()};
+  dlg308.onclose=()=>form308.reset();
+  $('close308').onclick=()=>dlg308.close();
+  dlg308.oncancel=e=>{if($('apply308').disabled)e.preventDefault()};
+  form308.onsubmit=async e=>{
+    e.preventDefault();
+    const old=$('old308').value,p=$('new308').value,a=active308,b=$('apply308');
+    if(!a||!appUnlocked||b.disabled)return;
+    if(Date.now()<appLoginBlockedUntil){note308.textContent='Tạm khóa. Hãy thử lại sau một phút.';return}
+    if(p!==$('again308').value){note308.textContent='Hai lần nhập mật khẩu mới chưa khớp.';return}
+    if(p.trim().length<12||p===old||p!==p.trim()){note308.textContent='Chọn mật khẩu khác, từ 12 ký tự, không có khoảng trắng ở hai đầu.';return}
+    b.disabled=$('close308').disabled=true;note308.textContent='Đang xác minh…';
+    try{
+      const v=await verify308(old,true);
+      if(!v){note308.textContent=fail308();return}
+      if(p===v.seed){note308.textContent='Không dùng lại mật khẩu ban đầu.';return}
+      const row=await wrap308(p,v.seed);
+      if(a!==active308)return;
+      if(remote308){
+        const ok=await api308('rotate',{token:a.token,proof:await proof308(old),next:await proof308(p),row});
+        if(!ok){note308.textContent='Phiên đã thay đổi. Đăng nhập lại.';return}
+      }else{
+        if(v.version!==await version308()||a.version!==v.version){await watch308();return}
+        await saveVersion308(v.version,row);
+      }
+      appLoginFails=0;dlg308.close();$('appLogout').click();
+      showAppLogin('Đã đổi mật khẩu. Hãy đăng nhập bằng mật khẩu mới.');
+    }catch(e){note308.textContent=problem308(e)}
+    finally{b.disabled=$('close308').disabled=false}
+  };
+  $('quick308').onclick=()=>{$('settingsCancel').click();$('change308').click()};
+  $('exit308').onclick=()=>{$('settingsCancel').click();$('appLogout').click()};
   $('appLoginPassword').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doAppLogin();}});
   $('appLoginName').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('appLoginPassword').focus();}});
   $('appLoginEye').onclick=function(){var el=$('appLoginPassword');el.type=el.type==='password'?'text':'password';this.textContent=el.type==='password'?'👁':'🙈';};
@@ -2122,7 +2386,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   $('closeSheet').onclick = function () { $('sheet').classList.remove('open'); };
   $('sheet').onclick = function (e) { if (e.target === this) this.classList.remove('open'); };
   $('lockNow').onclick = function () { $('sheet').classList.remove('open'); erpDisconnect(); if (st.cfg) { delete st.cfg.h; saveCfg(false); } toast('Đã ngắt ERP; tiếp tục sử dụng HUYỀN AI trên điện thoại.'); };
-  $('appLogout').onclick = function () {
+  $('appLogout').onclick = function () {forget308();
     $('sheet').classList.remove('open');
     if(expertRecognition) expertRecognition.stop();
     expertOn = false; expertReadCache = null; expertDraft = []; expertIndex = null;
@@ -2176,7 +2440,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     var t=$('ta').value.trim(), im=shots.slice(), files=docs.slice(), startingExpert=expertActive();if(!t&&!im.length&&!files.length)return;
     if(micOn)micStop();
     if(attachmentPending){toast('Đang đọc tệp/ảnh. Anh chờ xử lý xong rồi bấm gửi; bản nháp vẫn được giữ.');return;}
-    if(!im.length&&!files.length&&isReview(t)){$('ta').value='';grow();await showReview(t);return;}
+    if(erpOn&&!im.length&&!files.length&&isReview(t)){$('ta').value='';grow();await showReview(t);return;}
     // ERP bật: mọi lượt, kể cả câu tiếp nối, đi đúng trạm đang kết nối.
     if(erpOn){
       if(!erpReady()){toast('Đã bật ERP nhưng chưa ghép máy trạm PC. Nội dung vẫn được giữ trong ô nhập.');return;}
@@ -3252,7 +3516,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   // Tự phục hồi phiên trên chính thiết bị đã đăng nhập; tuyệt đối KHÔNG tự bật ERP.
   // Xóa dữ liệu trang web/trình duyệt hoặc bấm Đăng xuất -> phải nhập mật khẩu lại.
   showAppLogin('Đang khôi phục phiên đăng nhập đã lưu trên điện thoại…');
-  trustedRestore().then(function(ok){if(!ok)showAppLogin('');}).catch(function(){showAppLogin('');});
+  boot308();
   if (hp.pair) $('pCode').value=norm(hp.pair);
   if (hp.n && !($('appLoginName').value||'').trim()) $('appLoginName').value=hp.n;
 
@@ -3269,12 +3533,12 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
     function lastToast() { var e = $('toast'); return e && e.classList.contains('show') ? String(e.textContent || '').replace(/^⚠\s*/, '') : ''; }
     async function voiceAsk(q,approvedFromSpeech) {
-      if(isReview(q))return showReview(q);
-      if(/báo cáo (?:công việc |làm việc )?(?:tuần|tháng)|kế hoạch (?:làm việc|tuần|tháng)|phân tích kế hoạch|kiểm tra kpi/i.test(q)){
+      if(erpOn&&isReview(q))return showReview(q);
+      if(erpOn&&/báo cáo (?:công việc |làm việc )?(?:tuần|tháng)|kế hoạch (?:làm việc|tuần|tháng)|phân tích kế hoạch|kiểm tra kpi/i.test(q)){
         if(location.origin!=='https://duocphamideco.github.io')return {error:'Bản này chưa có phiên KPI cùng website. Mở Huyền KPI để xem số liệu đã xác thực.'};
         return showReview(q);
       }
-      if(/(?:xuất|in|tải).{0,20}(?:đơn|DH\s*\d)/i.test(q)&&isOrderIntent(q))return {error:'Vui lòng tách yêu cầu xuất chứng từ khỏi tạo đơn.'};
+      if(erpOn&&/(?:xuất|in|tải).{0,20}(?:đơn|DH\s*\d)/i.test(q)&&isOrderIntent(q))return {error:'Vui lòng tách yêu cầu xuất chứng từ khỏi tạo đơn.'};
       if (attachmentPending) { for (var i = 0; attachmentPending && i < 60; i++) await sleep(250); }
       // 2.83.0: lên đơn bằng giọng nói như trợ lý thật — đọc lại tóm tắt, người dùng đồng ý thì Huyền LÊN ĐƠN LUÔN.
       var CONFIRM = /^\s*X[ÁA]C NH[ẬA]N L[ÊE]N [ĐD][ƠO]N\s*:\s*/i;
