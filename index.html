@@ -267,7 +267,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
 <div class="app" id="app">
   <header class="top" id="topBar">
     <img src="icon-192.png" alt="IDECO">
-    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.87.9</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
+    <div class="tt"><b><span id="appModeTitle">HUYỀN TRỢ LÝ</span> <span class="app-build">v2.88.0</span></b><small><span class="dot" id="dot"></span><span id="stt">Chưa đăng nhập</span></small></div>
     <button class="erp-head-btn" id="headerErpToggle" type="button" aria-label="Bật kết nối ERP" aria-pressed="false">🔗 ERP <span id="erpHeaderState">TẮT</span></button>
     <button class="ib" id="clearChatTop" type="button" aria-label="Xóa lịch sử trò chuyện" title="Xóa lịch sử trò chuyện">🗑</button>
     <button class="ib" id="menuBtn" aria-label="Tùy chọn">⋯</button>
@@ -292,7 +292,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     </div>
     <div class="card">
       <h2>🔐 Đăng nhập HUYỀN MOBILE</h2>
-      <div style="font-size:14px;color:#125985;margin:8px 0">Chỉ áp dụng cho dữ liệu ứng dụng trên máy này. Xóa dữ liệu sẽ đặt lại khóa cục bộ.</div><label for="appLoginName">Tên người sử dụng</label>
+      <div style="font-size:14px;color:#125985;margin:8px 0">Mật khẩu dùng chung cho mọi máy, do quản trị đổi trong Cài đặt.</div><label for="appLoginName">Tên người sử dụng</label>
       <input class="in" id="appLoginName" autocomplete="name" placeholder="Nhập tên nhân viên / người dùng">
       <label for="appLoginPassword">Mật khẩu mở Huyền Mobile</label>
       <div class="pw"><input class="in" id="appLoginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu HUYỀN MOBILE"><button type="button" class="eye" id="appLoginEye" aria-label="Hiện mật khẩu đăng nhập">👁</button></div>
@@ -355,7 +355,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   </div>
 </div>
 <div class="sheet" id="sheet"><div class="card">
-  <h2>Tùy chọn <span class="settings-build">v2.87.9</span></h2>
+  <h2>Tùy chọn <span class="settings-build">v2.88.0</span></h2>
   <p class="version-tip">Cài đặt AI và Excel dành cho quản trị; công tắc ERP cho nhân viên nằm trực tiếp ngoài màn hình chat.</p>
   <p id="sheetInfo"></p>
   <div class="row" style="margin-top:4px"><button class="ghost" id="lockNow" style="margin:0">🔐 Xóa ghép ERP</button></div>
@@ -363,14 +363,14 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   <button class="ghost" type="button" data-ideco-ai-gate="admin">🛡 Quản trị: đổi mật khẩu AI</button>
   <dialog id="pwDialog308" style="width:min(92vw,420px);max-height:90dvh;overflow:auto;box-sizing:border-box;border:0;border-radius:19px;background:white;color:#18334d;padding:22px">
 <form id="pwForm308" style="display:grid;gap:10px">
-<strong style="font-size:21px">Đổi mật khẩu mở Huyền</strong>
-<div style="font-size:14px">Chỉ áp dụng cho dữ liệu ứng dụng trên máy này. Xóa dữ liệu sẽ đặt lại khóa cục bộ. Mật khẩu ERP và AI giữ nguyên.</div>
-<label>Mật khẩu hiện tại<input type="password" required class="in" id="old308" autocomplete="current-password" maxlength="256"></label>
+<strong style="font-size:21px">Đổi mật khẩu đăng nhập</strong>
+<div style="font-size:14px">Lưu lên Firebase Realtime và áp dụng cho <b>mọi máy</b> đang dùng ứng dụng này. Máy đang mở sẽ tự đăng xuất để nhập mật khẩu mới. Mật khẩu ERP và AI giữ nguyên.</div>
 <label>Mật khẩu mới · tối thiểu 12 ký tự<input type="password" required class="in" id="new308" autocomplete="new-password" maxlength="256"></label>
 <label>Nhập lại mật khẩu mới<input type="password" required class="in" id="again308" autocomplete="new-password" maxlength="256"></label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="show308" style="width:20px;height:20px">Hiện mật khẩu</label>
 <div role="alert" id="pwNote308" style="color:#b62922"></div>
-<button class="pri" id="apply308" type="submit">Lưu và đăng xuất</button>
-<button class="ghost" id="close308" type="button">Hủy</button></form></dialog><button class="ghost" type="button" id="change308">🔐 Đổi mật khẩu mở Huyền</button>
+<button class="pri" id="apply308" type="submit">💾 Lưu Firebase · đổi cho mọi máy</button>
+<button class="ghost" id="close308" type="button">Hủy</button></form></dialog><button class="ghost" type="button" id="change308">🔐 Đổi mật khẩu đăng nhập (mọi máy)</button>
   <button class="ghost" id="appLogout" type="button">🔒 Khóa ứng dụng / Đăng xuất Mobile</button>
   <button class="ghost" id="themeBtn">🌓 Đổi giao diện sáng/tối</button>
   <button class="ghost" id="installApp">📲 Cài ứng dụng lên màn hình chính</button>
@@ -519,7 +519,7 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   <div class="pw"><input class="in" type="password" id="settingsPassword" autocomplete="off" placeholder="Nhập mật khẩu quản trị"><button type="button" class="eye" id="settingsEye" aria-label="Hiện mật khẩu">👁</button></div>
   <div id="authError" role="alert"></div>
   <button class="pri" id="settingsUnlock" type="button">Mở Cài đặt</button>
-  <button type="button" class="ghost" id="quick308">🔐 Đổi mật khẩu mở Huyền</button><button type="button" class="ghost" id="exit308">Đăng xuất Huyền</button><button class="ghost" id="settingsCancel" type="button">Hủy</button>
+  <button type="button" class="ghost" id="exit308">Đăng xuất Huyền</button><button class="ghost" id="settingsCancel" type="button">Hủy</button>
 </div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="./catalog_normalizer.js"></script>
@@ -1877,28 +1877,41 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     $('appLoginPassword').value='';
     $('appLoginName').value=st.cfg && st.cfg.name || '';
   }
-  const remote308="", native308=false;
-  const root308='ideco.login.308.'+(remote308?'sync':'local'), trust308=root308+'.trust';
-  let active308=null;
+  /* Mật khẩu đăng nhập dùng chung: Firebase Realtime giữ bản mã hóa (PBKDF2 + AES-GCM), không lưu mật khẩu dạng chữ.
+     rev đổi = mọi máy phải đăng nhập lại. Xóa node này trên Firebase = trở về mật khẩu ban đầu. */
+  const cloud308=AI_SHARED_DB+'/login/web.json';
+  const root308='ideco.login.308.local', seen308='ideco.login.310.seen', trust308='ideco.login.310.trust';
+  let active308=null, stream308=null;
   const bytes308=t=>new TextEncoder().encode(t), rand308=n=>crypto.getRandomValues(new Uint8Array(n));
-  async function proof308(pass){
-    const k=await crypto.subtle.importKey('raw',bytes308(pass),'PBKDF2',false,['deriveBits']);
-    return sharedB64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes308('ideco.auth.308')},k,256)));
-  }
   async function wrap308(p,seed){
     const s=rand308(16), iv=rand308(12), key=await sharedDerive(p,s,600000);
     const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes308(seed));
     return {s:sharedB64(s),iv:sharedB64(iv),data:sharedB64(new Uint8Array(data))};
   }
-  async function api308(action,args){
-    const c=new AbortController(), timer=setTimeout(()=>c.abort(),15000);
+  async function request308(options,ms){
+    const c=new AbortController(), timer=setTimeout(()=>c.abort(),ms||10000);
     try{
-      const r=await fetch(remote308,{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},signal:c.signal,body:JSON.stringify({action,...args})});
-      if(r.status===401)return null;
-      if(r.status===429)throw Error('limit');
-      if(!r.ok)throw Error('server');
-      const j=await r.json();if(j.ok!==true)throw Error('server');return j;
+      let r;try{r=await fetch(cloud308,{cache:'no-store',credentials:'omit',signal:c.signal,...options})}catch(e){throw Error('net')}
+      if(r.status===401||r.status===403)throw Error('denied');
+      if(!r.ok)throw Error('net');
+      try{return await r.json()}catch(e){throw Error('net')}
     }finally{clearTimeout(timer)}
+  }
+  async function current308(ms){
+    let row;
+    try{
+      row=await request308({},ms);
+      if(row&&!(row.rev&&row.s&&row.iv&&row.data))throw Error('bad');
+    }catch(e){
+      const old=await idbGet(seen308);
+      if(old&&old.rev)return {row:old,version:old.rev};
+      if(e.message!=='denied')throw e;
+      row=null;
+    }
+    if(row){await idbSet(seen308,row);return {row,version:row.rev}}
+    if(await idbGet(seen308)){await idbDelete(seen308);await idbDelete(root308);try{localStorage.removeItem(root308)}catch{}}
+    const v=await version308();
+    return {row:v?JSON.parse(v):null,version:v};
   }
   async function version308(){
     const db=await idb();
@@ -1911,58 +1924,57 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
       return v||'';
     }finally{db.close()}
   }
-  async function saveVersion308(previous,row){
-    const db=await idb();
-    return new Promise((resolve,reject)=>{
-      const t=db.transaction('kv','readwrite'),store=t.objectStore('kv'),q=store.get(root308);
-      q.onsuccess=()=>{if((q.result||'')!==previous)t.abort();else store.put(JSON.stringify(row),root308)};
-      t.onabort=()=>{db.close();reject(Error('save'))};
-      t.oncomplete=()=>{db.close();resolve();try{localStorage.setItem(root308,row.s)}catch{}};
-    });
-  }
-  async function verify308(p,checking=false){
+  async function verify308(p){
     if(!p||p.length>256)return null;
-    let row,version='',token='';
-    if(remote308){
-      const r=await api308(checking?'check':'login',{proof:await proof308(p),token:checking?active308.token:undefined});
-      if(!r)return null;
-      row=r.row;token=r.token;
-      if(!row||(!checking&&!token))throw Error('server');
-    }else{
-      version=await version308();
-      if(!version)return hex(await sha(p))===APP_PASS_HASH?{seed:p,version}:null;
-      row=JSON.parse(version);
+    const {row,version}=await current308();
+    let seed=p;
+    if(row){
+      const key=await sharedDerive(p,sharedUnb64(row.s),600000);
+      try{seed=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:sharedUnb64(row.iv)},key,sharedUnb64(row.data)))}
+      catch(e){return null}
     }
-    const key=await sharedDerive(p,sharedUnb64(row.s),600000);
-    let seed;
-    try{seed=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:sharedUnb64(row.iv)},key,sharedUnb64(row.data)))}
-    catch(e){return null}
-    if(hex(await sha(seed))!==APP_PASS_HASH)throw Error('seed');
-    return {seed,version,token};
+    if(hex(await sha(seed))!==APP_PASS_HASH){if(row)throw Error('bad');return null}
+    // Giữ hạt giống bằng khóa không xuất được, để quản trị đổi mật khẩu mà không phải nhập lại mật khẩu cũ.
+    const k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']),iv=rand308(12);
+    return {seed,version,k,iv,box:await crypto.subtle.encrypt({name:'AES-GCM',iv},k,bytes308(seed))};
   }
   function fail308(){
     if(++appLoginFails>=5){appLoginFails=0;appLoginBlockedUntil=Date.now()+60000;return 'Tạm khóa 60 giây do nhập sai nhiều lần.'}
-    return 'Sai mật khẩu hiện tại. Còn '+(5-appLoginFails)+' lần thử.';
+    return 'Sai mật khẩu. Nếu quản trị vừa đổi, hãy dùng mật khẩu mới. Còn '+(5-appLoginFails)+' lần thử.';
   }
   function problem308(e){
-    return e.message==='limit'?'Thử lại sau một phút.':remote308?'Chưa xác minh được với Firebase. Kiểm tra mạng và cấu hình máy chủ.':'Chưa đọc hoặc lưu được dữ liệu. Kiểm tra bộ nhớ và HTTPS.';
+    return e.message==='denied'?'Firebase từ chối quyền ghi (Rules). Mật khẩu CHƯA đổi. Mở quyền cho node ideco_huyen_mobile_ai_vault/v1/login.'
+      :e.message==='net'?'Chưa kết nối được Firebase. Kiểm tra mạng rồi thử lại.'
+      :e.message==='bad'?'Dữ liệu mật khẩu trên Firebase không hợp lệ. Báo quản trị.'
+      :'Chưa đọc hoặc lưu được dữ liệu. Kiểm tra bộ nhớ và HTTPS.';
   }
   function forget308(){
-    const a=active308;active308=null;if($('authSheet'))$('authSheet').classList.remove('open');
+    active308=null;if(stream308){stream308.close();stream308=null}if($('authSheet'))$('authSheet').classList.remove('open');
     try{localStorage.removeItem(trust308)}catch{}idbDelete(trust308).catch(()=>{});
-    if(remote308&&a)api308('logout',{token:a.token}).catch(()=>{});
     $('remember308').checked=false;if($('pwDialog308').open)$('pwDialog308').close();
   }
-  async function valid308(a){
-    return remote308?!!(await api308('session',{token:a.token})):a.version===await version308();
+  async function valid308(a,ms){
+    // Mất mạng: giữ phiên đã xác minh, kiểm tra lại ngay khi có mạng.
+    try{return a.version===(await current308(ms)).version}catch(e){return true}
   }
+  const changed308='Mật khẩu đăng nhập đã được quản trị đổi. Hãy nhập mật khẩu mới.';
   async function watch308(){
-    const a=active308;if(!a||!appUnlocked)return;
-    if(await valid308(a).catch(()=>false)||a!==active308)return;
-    $('appLogout').click();showAppLogin('Phiên đã hết hạn hoặc mất kết nối xác minh. Vui lòng đăng nhập lại.');
+    const a=active308;if(!a||!appUnlocked||saving308)return;
+    if(await valid308(a)||a!==active308||saving308)return;
+    $('appLogout').click();showAppLogin(changed308);
   }
-  window.addEventListener('storage',e=>{if(e.key===root308||e.key===null)watch308()});
-  if(remote308)setInterval(watch308,60000);
+  let saving308=false;
+  function listen308(){
+    if(stream308)stream308.close();
+    try{
+      stream308=new EventSource(cloud308);
+      stream308.addEventListener('put',()=>watch308());
+      stream308.addEventListener('patch',()=>watch308());
+    }catch(e){stream308=null}
+  }
+  window.addEventListener('storage',e=>{if(e.key===null)watch308()});
+  window.addEventListener('online',()=>watch308());
+  setInterval(()=>{if(!document.hidden){if(active308&&(!stream308||stream308.readyState===2))listen308();watch308()}},60000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)watch308()});
   async function remember308(){
     localStorage.removeItem(trust308);
@@ -1978,15 +1990,18 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
     
     appUnlocked=true;enterChat();
     
+    listen308();
     restoreDeviceAi().then(()=>{if(navigator.onLine&&appUnlocked&&a===active308)autoLoadSharedAi(false).catch(()=>{if(a===active308)$('sharedAccessBtn').style.display=''})}).catch(()=>{});
   }
   async function boot308(){
     try{
       await trustedClear().catch(()=>{});
+      try{localStorage.removeItem('ideco.login.308.local.trust')}catch{}idbDelete('ideco.login.308.local.trust').catch(()=>{});
       
       const m=localStorage.getItem(trust308),r=m&&await idbGet(trust308);
-      if(r&&m===r.marker&&r.device&&r.cloud&&st.cfg&&await valid308(r.a)){
-        $('remember308').checked=true;await enter308(r.a,r.device,r.cloud);return;
+      if(r&&m===r.marker&&r.device&&r.cloud&&r.a&&r.a.box&&st.cfg){
+        if(await valid308(r.a,5000)){$('remember308').checked=true;await enter308(r.a,r.device,r.cloud);return}
+        forget308();showAppLogin(changed308);return;
       }
       showAppLogin('');
     }catch(e){showAppLogin(problem308(e))}
@@ -2019,33 +2034,28 @@ label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px;color:var(-
   dlg308.onclose=()=>form308.reset();
   $('close308').onclick=()=>dlg308.close();
   dlg308.oncancel=e=>{if($('apply308').disabled)e.preventDefault()};
+  $('show308').onchange=()=>{$('new308').type=$('again308').type=$('show308').checked?'text':'password'};
+  form308.onreset=()=>{$('new308').type=$('again308').type='password'};
   form308.onsubmit=async e=>{
     e.preventDefault();
-    const old=$('old308').value,p=$('new308').value,a=active308,b=$('apply308');
+    const p=$('new308').value,a=active308,b=$('apply308');
     if(!a||!appUnlocked||b.disabled)return;
-    if(Date.now()<appLoginBlockedUntil){note308.textContent='Tạm khóa. Hãy thử lại sau một phút.';return}
     if(p!==$('again308').value){note308.textContent='Hai lần nhập mật khẩu mới chưa khớp.';return}
-    if(p.trim().length<12||p===old||p!==p.trim()){note308.textContent='Chọn mật khẩu khác, từ 12 ký tự, không có khoảng trắng ở hai đầu.';return}
-    b.disabled=$('close308').disabled=true;note308.textContent='Đang xác minh…';
+    if(p.length<12||p!==p.trim()){note308.textContent='Mật khẩu cần từ 12 ký tự, không có khoảng trắng ở hai đầu.';return}
+    saving308=b.disabled=$('close308').disabled=true;note308.textContent='Đang lưu lên Firebase…';
     try{
-      const v=await verify308(old,true);
-      if(!v){note308.textContent=fail308();return}
-      if(p===v.seed){note308.textContent='Không dùng lại mật khẩu ban đầu.';return}
-      const row=await wrap308(p,v.seed);
-      if(a!==active308)return;
-      if(remote308){
-        const ok=await api308('rotate',{token:a.token,proof:await proof308(old),next:await proof308(p),row});
-        if(!ok){note308.textContent='Phiên đã thay đổi. Đăng nhập lại.';return}
-      }else{
-        if(v.version!==await version308()||a.version!==v.version){await watch308();return}
-        await saveVersion308(v.version,row);
-      }
-      appLoginFails=0;dlg308.close();$('appLogout').click();
-      showAppLogin('Đã đổi mật khẩu. Hãy đăng nhập bằng mật khẩu mới.');
+      const seed=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.iv},a.k,a.box));
+      if(p===seed){note308.textContent='Không dùng lại mật khẩu ban đầu.';return}
+      const row={v:1,...await wrap308(p,seed),rev:hex(rand308(12)),at:Date.now()};
+      await request308({method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(row)},15000);
+      const back=await request308({});
+      if(!back||back.rev!==row.rev)throw Error('net');
+      await idbSet(seen308,row);
+      if(a===active308){a.version=row.rev;await remember308().catch(()=>{})}
+      dlg308.close();toast('✅ Đã đổi mật khẩu đăng nhập cho mọi máy.');
     }catch(e){note308.textContent=problem308(e)}
-    finally{b.disabled=$('close308').disabled=false}
+    finally{saving308=b.disabled=$('close308').disabled=false;watch308()}
   };
-  $('quick308').onclick=()=>{$('settingsCancel').click();$('change308').click()};
   $('exit308').onclick=()=>{$('settingsCancel').click();$('appLogout').click()};
   $('appLoginPassword').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doAppLogin();}});
   $('appLoginName').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('appLoginPassword').focus();}});
